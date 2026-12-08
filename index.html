@@ -393,7 +393,7 @@ i.sos{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;le
    - ADHOC : tab "Task phát sinh"    → việc làm một lần / chạy dài, có hạn
    - DAILY : tab "Task daily"        → việc đăng bài định kỳ, chỉ tiêu theo ngày/tuần
    - LOG   : tab "Nhật ký đăng bài"  → mỗi bài đăng 1 dòng, web tự đếm cho DAILY */
-let ADS=[], SHOP=[], BOD=[], PEOPLE={}, NAMES={}, PLANS=[], ADHOC=[], ADHOC_ALL=[], DAILY=[], LOG=[], CAL={};
+let ADS=[], SHOP=[], BOD=[], PEOPLE={}, NAMES={}, PLANS=[], ADHOC=[], ADHOC_ALL=[], DAILY=[], DAILY_ALL=[], LOG=[], CAL={};
 let LOADED=false, SOURCE_NOTE="Đang tải dữ liệu…";
 
 /* ===== HELPERS ===== */
@@ -434,6 +434,9 @@ function dueTag(t){
 
 /* --- Task daily --- */
 const dailyOf=k=>DAILY.filter(d=>d.who===k);
+/* KPI có hiệu lực theo tuần: cột "Áp dụng từ" / "Đến hết" trong tab Task daily */
+const activeIn=(d,wk)=>{const m0=dd(wk),e0=new Date(m0);e0.setDate(e0.getDate()+6);return (!d.from||d.from<=e0)&&(!d.to||d.to>=m0)};
+const dailyFor=wk=>DAILY_ALL.filter(d=>activeIn(d,wk));
 function stat(d,wk=CUR_WK){
   const cur=wk===CUR_WK, m0=dd(wk);
   if(d.manual)return {manual:true,ok:cur?d.ok:null,done:0,target:0,exp:0,today:0,links:[],notes:[],behind:false};
@@ -450,7 +453,7 @@ function stat(d,wk=CUR_WK){
   return {done,target,exp,today:cnt(L.filter(l=>+l.d===+TODAY)),links:L.flatMap(l=>l.links),notes:L.filter(l=>l.n).map(l=>fmtD(l.d)+": "+l.n),behind:exp>0&&done<exp};
 }
 const goalTxt=d=>d.cal?"Theo lịch content":d.target?`${d.target} bài/${d.per}`:"Không đặt chỉ tiêu";
-function wkSum(list,wk=CUR_WK){return list.filter(d=>!d.reup).reduce((a,d)=>{const s=stat(d,wk);a.d+=s.done;a.t+=s.target;return a},{d:0,t:0})}
+function wkSum(list,wk=CUR_WK){return list.filter(d=>!d.reup&&activeIn(d,wk)).reduce((a,d)=>{const s=stat(d,wk);a.d+=s.done;a.t+=s.target;return a},{d:0,t:0})}
 const WEEKS=()=>{const s=new Set([CUR_WK]);LOG.forEach(l=>s.add(wkKey(monday(l.d))));Object.values(CAL).forEach(c=>c.posts.forEach(p=>{if(p.d<=TODAY)s.add(wkKey(monday(p.d)))}));return [...s].sort((a,b)=>dd(a)-dd(b))};
 
 /* --- Vướng mắc --- */
@@ -569,7 +572,7 @@ function vPlans(){
 let rWk=null;
 function weekStats(wk){
   const m0=dd(wk), e0=new Date(m0);e0.setDate(e0.getDate()+6);
-  const rows=DAILY.filter(d=>!d.reup).map(d=>stat(d,wk)), sa=rows.reduce((a,x)=>a+x.done,0), sb=rows.reduce((a,x)=>a+x.target,0);
+  const rows=dailyFor(wk).filter(d=>!d.reup).map(d=>stat(d,wk)), sa=rows.reduce((a,x)=>a+x.done,0), sb=rows.reduce((a,x)=>a+x.target,0);
   return {m0,e0,sa,sb,pct:sb?Math.round(sa/sb*100):0,done:ADHOC_ALL.filter(t=>isDone(t)&&t.doneAt&&t.doneAt>=m0&&t.doneAt<=e0).length,late:ADHOC.filter(t=>isLate(t)&&t.dueD<=e0).length,notes:notes(wk).length};
 }
 function homeReports(){
@@ -581,11 +584,11 @@ function homeReports(){
 }
 function weekReport(wk){
   const m0=dd(wk), e0=new Date(m0);e0.setDate(e0.getDate()+6), cur=wk===CUR_WK;
-  const rows=DAILY.map(d=>({d,s:stat(d,wk)})), byCh={};
+  const rows=dailyFor(wk).map(d=>({d,s:stat(d,wk)})), byCh={};
   rows.forEach(({d,s})=>{const c=byCh[d.ch]=byCh[d.ch]||{d:0,t:0};c.d+=s.done;c.t+=s.target;if(s.manual)c.m=s.ok==null?"–":s.ok?"Đủ":"Thiếu";if(d.reup)c.r=1});
   const sa=rows.filter(x=>!x.d.reup).reduce((a,x)=>a+x.s.done,0), sb=rows.filter(x=>!x.d.reup).reduce((a,x)=>a+x.s.target,0);
   const posts=[...LOG.filter(l=>wkKey(monday(l.d))===wk).flatMap(l=>l.links.map(u=>({u,ch:l.ch,who:l.who,d:l.d}))),
-               ...DAILY.filter(d=>d.cal).flatMap(d=>(CAL[d.cal]||{posts:[]}).posts.filter(p=>wkKey(monday(p.d))===wk).flatMap(p=>p.links.map(u=>({u,ch:d.ch,who:d.who,d:p.d}))))].sort((a,b)=>a.d-b.d);
+               ...dailyFor(wk).filter(d=>d.cal).flatMap(d=>(CAL[d.cal]||{posts:[]}).posts.filter(p=>wkKey(monday(p.d))===wk).flatMap(p=>p.links.map(u=>({u,ch:d.ch,who:d.who,d:p.d}))))].sort((a,b)=>a.d-b.d);
   const doneT=ADHOC_ALL.filter(t=>isDone(t)&&t.doneAt&&t.doneAt>=m0&&t.doneAt<=e0), lateT=ADHOC.filter(t=>isLate(t)&&t.dueD<=e0), nts=notes(wk);
   return `<section class="wkrep"><div class="wkhead"><div><span class="kicker">${cur?"Tuần này":"Tuần trước"}</span><h2>Tuần ${fmtD(m0)} – ${fmtD(e0)}/${e0.getFullYear()}</h2></div>
     <div class="wknums"><div><b>${sa}/${sb}</b><span>bài đã đăng / chỉ tiêu</span></div><div><b>${sb?Math.round(sa/sb*100):0}%</b><span>hoàn thành</span></div><div><b>${doneT.length}</b><span>task phát sinh xong</span></div><div><b>${lateT.length}</b><span>task trễ hạn</span></div><div><b>${nts.length}</b><span>vướng mắc</span></div></div></div>
@@ -647,14 +650,14 @@ function logList(list){
   return `<ul class="rlist">${list.map(l=>`<li>${l.links.length?l.links.map(u=>`<a class="lk" href="${esc(u)}" target="_blank" rel="noopener">${esc(u)}</a>`).join(" "):`<b>Chưa dán link</b>`}<span>${fmtD(l.d)} · ${esc(l.ch)} · ${esc(nm(l.who))}${l.n?` · <em class="warn">${esc(l.n)}</em>`:""}</span></li>`).join("")}</ul>`;
 }
 function vDaily(){
-  const wks=WEEKS(), wk=dWk&&wks.includes(dWk)?dWk:CUR_WK, ws=wkSum(DAILY,wk);
-  const slow=DAILY.filter(d=>stat(d,wk).behind).length, todayN=LOG.filter(l=>+l.d===+TODAY).reduce((n,l)=>n+Math.max(1,l.links.length),0);
-  const keys=[...new Set(DAILY.map(d=>d.who))];
+  const wks=WEEKS(), wk=dWk&&wks.includes(dWk)?dWk:CUR_WK, DW=dailyFor(wk), ofK=k=>DW.filter(d=>d.who===k), ws=wkSum(DW,wk);
+  const slow=DW.filter(d=>stat(d,wk).behind).length, todayN=LOG.filter(l=>+l.d===+TODAY).reduce((n,l)=>n+Math.max(1,l.links.length),0);
+  const keys=[...new Set(DW.map(d=>d.who))];
   const recent=LOG.filter(l=>wkKey(monday(l.d))===wk).sort((a,b)=>b.d-a.d||b.row-a.row);
   return band(" / Task daily","Khối Marketing","Task daily","Việc đăng bài định kỳ. Mỗi lần đăng bài, nhân viên thêm 1 dòng vào tab Nhật ký đăng bài; web tự đếm theo ngày và tuần.",
       [[`${ws.d}/${ws.t}`,`bài tuần ${wkRange(wk)}`],...(wk===CUR_WK?[[todayN,"bài hôm nay"]]:[]),[slow,"việc chậm tiến độ"]])
   +(wks.length>1?`<div class="filters" role="group" aria-label="Chọn tuần">${wks.map(w=>`<button type="button" class="chip" data-dwk="${w}" aria-pressed="${w===wk}">Tuần ${w.slice(0,5)}</button>`).join("")}</div>`:"")
-  +keys.map(k=>{const s=wkSum(dailyOf(k),wk);return `<div class="pgroup"><a class="pghead" href="#${k}"><span class="av">${PEOPLE[k]?PEOPLE[k].i:esc(nm(k)).slice(0,2)}</span><div><b>${esc(nm(k))}</b><small>${esc(PEOPLE[k]?PEOPLE[k].role:"")}</small></div><div class="nums">${s.t||!dailyOf(k).every(d=>d.manual)?`<span><strong>${s.d}${s.t?"/"+s.t:""}</strong>bài tuần</span>`:`<span><strong>${dailyOf(k).every(d=>stat(d,wk).ok)?"Đủ":"Thiếu"}</strong>Hào xác nhận</span>`}</div></a>${dailyTable(dailyOf(k),wk,false)}</div>`}).join("")
+  +keys.map(k=>{const s=wkSum(ofK(k),wk);return `<div class="pgroup"><a class="pghead" href="#${k}"><span class="av">${PEOPLE[k]?PEOPLE[k].i:esc(nm(k)).slice(0,2)}</span><div><b>${esc(nm(k))}</b><small>${esc(PEOPLE[k]?PEOPLE[k].role:"")}</small></div><div class="nums">${s.t||!ofK(k).every(d=>d.manual)?`<span><strong>${s.d}${s.t?"/"+s.t:""}</strong>bài tuần</span>`:`<span><strong>${ofK(k).every(d=>stat(d,wk).ok)?"Đủ":"Thiếu"}</strong>Hào xác nhận</span>`}</div></a>${dailyTable(ofK(k),wk,false)}</div>`}).join("")
   +`<div class="blockhead"><h2>Nhật ký đăng bài · tuần ${wkRange(wk)}</h2></div>${logList(recent)}`;
 }
 
@@ -779,7 +782,8 @@ async function loadAll(){
     ADHOC=ADHOC_ALL.filter(t=>!(t.state==="done"&&t.doneAt&&TODAY-t.doneAt>7*DAY));
     DAILY=td.filter(r=>col(r,"Kênh")&&col(r,"Người làm")).map(r=>{const k=who(col(r,"Người làm"))[0],src=col(r,"Nguồn số liệu");
       const cp=/lịch/i.test(src)?(Object.keys(cal).find(id=>cal[id].who===k)||Object.keys(cal)[0]):null;
-      return {id:col(r,"Mã"),ch:col(r,"Kênh"),t:col(r,"Việc"),brand:col(r,"Brand"),who:k,target:+String(col(r,"Chỉ tiêu")).replace(",",".")||0,per:/ngày/i.test(col(r,"Theo"))?"ngày":"tuần",cal:cp,manual:/hào tích/i.test(src),reup:/re-?up/i.test(col(r,"Kênh")+" "+col(r,"Việc")),ok:/^(true|có|x|đủ)$/i.test(col(r,"Hào tích")),note:col(r,"Ghi chú"),pnote:col(r,"Ghi chú tiến độ")}});
+      return {id:col(r,"Mã"),ch:col(r,"Kênh"),t:col(r,"Việc"),brand:col(r,"Brand"),who:k,target:+String(col(r,"Chỉ tiêu")).replace(",",".")||0,per:/ngày/i.test(col(r,"Theo"))?"ngày":"tuần",cal:cp,manual:/hào tích/i.test(src),reup:/re-?up/i.test(col(r,"Kênh")+" "+col(r,"Việc")),ok:/^(true|có|x|đủ)$/i.test(col(r,"Hào tích")),note:col(r,"Ghi chú"),pnote:col(r,"Ghi chú tiến độ"),from:dd(col(r,"Áp dụng từ")),to:dd(col(r,"Đến hết"))}});
+    DAILY_ALL=DAILY; DAILY=dailyFor(CUR_WK);
     LOG=nk.map(r=>({d:dd(col(r,"Ngày")),who:one(col(r,"Người đăng")),ch:col(r,"Kênh"),links:links(col(r,"Link bài")),n:col(r,"Ghi chú"),row:r._row})).filter(l=>l.d&&l.who);
     try{BOD=(await tab(id,"Cần BOD duyệt",["Nội dung","Trạng thái"])).filter(r=>col(r,"Nội dung")).map(r=>({id:col(r,"Mã"),t:col(r,"Nội dung"),by:col(r,"Người đề xuất"),task:col(r,"Task liên quan"),cost:String(col(r,"Chi phí dự kiến")).trim(),kpi:col(r,"Chỉ số mục tiêu").split(/\n/).map(x=>x.trim()).filter(Boolean).map(x=>x.split(/\s*·\s*/)),lines:col(r,"Chi tiết chi phí").split(/\n/).map(x=>x.trim()).filter(Boolean).map(x=>x.split(/\s*·\s*/)),link:links(col(r,"Link chi tiết"))[0]||"",due:dd(col(r,"Hạn duyệt")),st:col(r,"Trạng thái")||"Chờ duyệt",note:col(r,"Ghi chú BOD")}))}catch(e){BOD=[]}
     try{SHOP=(await tab(id,"Báo cáo sàn",["Ngày báo cáo","GMV"])).map(r=>({d:dd(col(r,"Ngày báo cáo")),san:col(r,"Sàn"),shop:col(r,"Shop"),ky:col(r,"Kỳ số liệu"),upd:col(r,"Sàn cập nhật"),gmv:+String(col(r,"GMV")).replace(/[^0-9]/g,"")||0,kh:col(r,"Khách hàng"),don:col(r,"Đơn hàng SKU"),visit:col(r,"Khách truy cập"),grow:col(r,"Tăng trưởng"),ship:col(r,"Đơn cần vận chuyển"),ret:col(r,"Đơn trả hàng"),rej:col(r,"Sản phẩm bị từ chối"),bad:col(r,"Đánh giá tiêu cực"),n:col(r,"Ghi chú")})).filter(x=>x.d)}catch(e){SHOP=[]}
