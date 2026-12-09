@@ -323,8 +323,9 @@ footer .wrap{border-top:1px solid var(--rule);padding-block:28px 40px;font-size:
 .shoph{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}.shoph h3{font-size:24px;color:var(--velvet);margin-top:4px}.shoph small{text-align:right;font-size:12.5px;color:var(--muted)}
 .shopk{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--rule)}.shopk span,.shopv span{display:block;font-size:12.5px;color:var(--muted)}
 .shopk b{font-family:var(--f-head);font-weight:900;font-size:26px;color:var(--text);white-space:nowrap}.shopk .big b{color:var(--crimson)}.shopk em{margin-left:8px;font-style:normal;font-size:12.5px;font-weight:700;color:#276B35}
+.affb{margin-top:16px;padding-top:14px;border-top:1px dashed var(--rule)}.shopk.aff{grid-template-columns:1.6fr 1fr 1fr 1fr 1fr;margin-top:8px;padding-top:0;border-top:none}.shopk.aff b{font-size:20px}.shopk.aff .big b{font-size:24px}
 .shopv{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px;background:var(--paper);border-radius:8px;padding:12px 14px}.shopv b{font-family:var(--f-head);font-weight:700;font-size:18px}.shopv .warn b{color:var(--crimson)}
-@media(max-width:900px){.shopk,.shopv{grid-template-columns:1fr 1fr}.shoph{flex-direction:column}.shoph small{text-align:left}}
+@media(max-width:900px){.shopk,.shopv,.shopk.aff{grid-template-columns:1fr 1fr}.shopk b{white-space:normal}.shoph{flex-direction:column}.shoph small{text-align:left}}
 .t-g{color:#1F7A3A!important;font-weight:700}.t-y{color:#B7791F!important;font-weight:700}.t-r{color:var(--crimson)!important;font-weight:700}
 .t-sos{color:var(--velvet)!important;font-weight:900}.t-nodt{color:var(--muted)!important;font-size:13px;font-style:italic}
 i.sos{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#fff;background:var(--velvet);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:2px}b i.sos{font-size:13px;padding:2px 7px;vertical-align:6px}
@@ -539,6 +540,12 @@ function vTiktok(){
    +`<div class="blockhead"><h2><span class="num">1</span>Báo cáo sàn</h2><span class="wklab">Trung tâm nhà bán hàng</span></div>`+shopBlock().replace(/^<div class="blockhead"><h2>Báo cáo sàn<\/h2>.*?<\/div>/,"")
    +`<div class="blockhead"><h2><span class="num">2</span>Báo cáo ads phủ</h2><span class="wklab">Trình quản lý quảng cáo Tiktok</span></div>`+adsBlock();
 }
+function affBlock(a){
+  if(!a||!(a.gmv||a.com||a.qty))return "";
+  const v=(t,money)=>{const m=/^([\d.,]+)\s*(?:\((.*)\))?/.exec(String(t||"").trim());if(!m)return `<b>${esc(t||"–")}</b>`;return `<b>${esc(m[1])}${money?" ₫":""}</b>${m[2]?`<em>${esc(m[2])}</em>`:""}`};
+  return `<div class="affb"><span class="kicker">Liên kết · nhà sáng tạo${a.ky?" · "+esc(a.ky):""}</span><div class="shopk aff">
+    <div class="big"><span>GMV nhờ nhà sáng tạo</span>${v(a.gmv,1)}</div><div><span>Hoa hồng ước tính</span>${v(a.com,1)}</div><div><span>Số món bán ra</span>${v(a.qty)}</div><div><span>SP bán TB/ngày</span>${v(a.avg)}</div><div><span>Hoàn tiền</span>${v(a.ref,1)}</div></div></div>`;
+}
 function shopBlock(){
   const money=n=>n.toLocaleString("vi-VN")+" ₫";
   if(!SHOP.length)return `<div class="blockhead"><h2>Báo cáo sàn</h2></div><p class="snote">Chưa có số liệu sàn.</p>`;
@@ -549,6 +556,7 @@ function shopBlock(){
   <div class="shops">${latest.map(x=>`<article class="shopc"><div class="shoph"><div><span class="kicker">${esc(x.san)} · ${esc(x.ky)}</span><h3>${esc(x.shop)}</h3></div><small>Báo cáo ngày ${fmtD(x.d)}${x.upd?`<br>Sàn cập nhật: ${esc(x.upd)}`:""}</small></div>
     <div class="shopk"><div class="big"><span>GMV</span><b>${money(x.gmv)}</b></div><div><span>Khách hàng</span><b>${esc(x.kh||"–")}</b></div><div><span>Đơn hàng SKU</span><b>${esc(x.don||"–")}</b></div><div><span>Khách truy cập</span><b>${esc(x.visit||"–")}</b>${x.grow?`<em>${esc(x.grow)}</em>`:""}</div></div>
     <div class="shopv"><div class="${+x.ship?"warn":""}"><span>Đơn cần vận chuyển</span><b>${esc(x.ship===""?"–":x.ship)}</b></div><div><span>Đơn trả hàng</span><b>${esc(x.ret===""?"–":x.ret)}</b></div><div><span>SP bị từ chối</span><b>${esc(x.rej===""?"–":x.rej)}</b></div><div class="${+x.bad?"warn":""}"><span>Đánh giá tiêu cực</span><b>${esc(x.bad===""?"–":x.bad)}</b></div></div>
+    ${affBlock(x.aff)}
     ${x.n?`<p class="snote">Ghi chú: ${esc(x.n)}</p>`:""}</article>`).join("")}</div>
   ${hist.length>1?`<h3 class="rh">Lịch sử báo cáo</h3><div class="dwrap"><table class="tasks stable"><thead><tr><th>Ngày</th><th>Shop</th><th>Kỳ</th><th class="n">GMV</th><th class="n">Khách</th><th class="n">Đơn SKU</th><th class="n">Truy cập</th></tr></thead><tbody>${hist.map(x=>`<tr><td>${fmtD(x.d)}</td><td>${esc(x.san)} · ${esc(x.shop)}</td><td>${esc(x.ky)}</td><td class="n">${money(x.gmv)}</td><td class="n">${esc(x.kh)}</td><td class="n">${esc(x.don)}</td><td class="n">${esc(x.visit)}</td></tr>`).join("")}</tbody></table></div>`:""}`;
 }
@@ -789,7 +797,7 @@ async function loadAll(){
     DAILY_ALL=DAILY; DAILY=dailyFor(CUR_WK);
     LOG=nk.map(r=>({d:dd(col(r,"Ngày")),who:one(col(r,"Người đăng")),ch:col(r,"Kênh"),links:links(col(r,"Link bài")),n:col(r,"Ghi chú"),row:r._row})).filter(l=>l.d&&l.who);
     try{BOD=(await tab(id,"Cần BOD duyệt",["Nội dung","Trạng thái"])).filter(r=>col(r,"Nội dung")).map(r=>({id:col(r,"Mã"),t:col(r,"Nội dung"),by:col(r,"Người đề xuất"),task:col(r,"Task liên quan"),cost:String(col(r,"Chi phí dự kiến")).trim(),kpi:col(r,"Chỉ số mục tiêu").split(/\n/).map(x=>x.trim()).filter(Boolean).map(x=>x.split(/\s*·\s*/)),lines:col(r,"Chi tiết chi phí").split(/\n/).map(x=>x.trim()).filter(Boolean).map(x=>x.split(/\s*·\s*/)),link:links(col(r,"Link chi tiết"))[0]||"",due:dd(col(r,"Hạn duyệt")),st:col(r,"Trạng thái")||"Chờ duyệt",note:col(r,"Ghi chú BOD")}))}catch(e){BOD=[]}
-    try{SHOP=(await tab(id,"Báo cáo sàn",["Ngày báo cáo","GMV"])).map(r=>({d:dd(col(r,"Ngày báo cáo")),san:col(r,"Sàn"),shop:col(r,"Shop"),ky:col(r,"Kỳ số liệu"),upd:col(r,"Sàn cập nhật"),gmv:+String(col(r,"GMV")).replace(/[^0-9]/g,"")||0,kh:col(r,"Khách hàng"),don:col(r,"Đơn hàng SKU"),visit:col(r,"Khách truy cập"),grow:col(r,"Tăng trưởng"),ship:col(r,"Đơn cần vận chuyển"),ret:col(r,"Đơn trả hàng"),rej:col(r,"Sản phẩm bị từ chối"),bad:col(r,"Đánh giá tiêu cực"),n:col(r,"Ghi chú")})).filter(x=>x.d)}catch(e){SHOP=[]}
+    try{SHOP=(await tab(id,"Báo cáo sàn",["Ngày báo cáo","GMV"])).map(r=>({d:dd(col(r,"Ngày báo cáo")),san:col(r,"Sàn"),shop:col(r,"Shop"),ky:col(r,"Kỳ số liệu"),upd:col(r,"Sàn cập nhật"),gmv:+String(col(r,"GMV")).replace(/[^0-9]/g,"")||0,kh:col(r,"Khách hàng"),don:col(r,"Đơn hàng SKU"),visit:col(r,"Khách truy cập"),grow:col(r,"Tăng trưởng"),ship:col(r,"Đơn cần vận chuyển"),ret:col(r,"Đơn trả hàng"),rej:col(r,"Sản phẩm bị từ chối"),bad:col(r,"Đánh giá tiêu cực"),n:col(r,"Ghi chú"),aff:{ky:col(r,"Liên kết · kỳ"),gmv:col(r,"Liên kết · GMV"),ref:col(r,"Liên kết · Hoàn"),qty:col(r,"Liên kết · Số món"),com:col(r,"Liên kết · Hoa hồng"),avg:col(r,"Liên kết · SP")}})).filter(x=>x.d)}catch(e){SHOP=[]}
     try{const nv=v=>{v=String(v||"").trim();if(!v)return null;const x=+v.replace(/\./g,"").replace(",",".");return isNaN(x)?null:x};
       ADS=(await tab(id,"Báo cáo ads Tiktok",["Ngày báo cáo","Chiến dịch"])).filter(r=>col(r,"Chiến dịch")).map(r=>{const o={d:dd(col(r,"Ngày báo cáo")),ky:col(r,"Kỳ số liệu"),name:col(r,"Chiến dịch"),obj:col(r,"Mục tiêu tối ưu"),eval:col(r,"Đánh giá"),overall:col(r,"Đánh giá chung"),kpiName:col(r,"KPI chỉ số"),m:{}};
         ADS_FIELDS.forEach(([k,h])=>o.m[k]=nv(col(r,h)));o.budget=nv(col(r,"Ngân sách"));o.kpiRaw=col(r,"KPI dự kiến");o.phase=col(r,"Giai đoạn plan");o.kpiSpend=nv(col(r,"KPI ứng với"));return o}).filter(x=>x.d)}catch(e){ADS=[]}
