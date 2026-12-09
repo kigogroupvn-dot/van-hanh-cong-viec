@@ -688,17 +688,18 @@ function parseSales(d){
   const blocks=[];head.forEach((h,i)=>{if(h&&h!=="TỔNG")blocks.push({name:h,col:i})});
   const tot=rows[2]||[], ti=head.indexOf("TỔNG");
   const prods=blocks.map(b=>{const days=rows.slice(3).map(r=>({d:(r[b.col]||"").slice(0,5),c:num(r[b.col+1]),r:num(r[b.col+2])})).filter(x=>x.d);
-    const c=days.reduce((a,x)=>a+x.c,0), r=days.reduce((a,x)=>a+x.r,0);return {name:b.name,days,c,r}});
+    const sc=days.reduce((a,x)=>a+x.c,0), sr=days.reduce((a,x)=>a+x.r,0), tc=num(tot[b.col+1]), tr=num(tot[b.col+2]);return {name:b.name,days,c:tc||sc,r:tr||sr}});
   const C=ti>=0?num(tot[ti]):prods.reduce((a,p)=>a+p.c,0), Rv=ti>=0?num(tot[ti+1]):prods.reduce((a,p)=>a+p.r,0);
-  return {file:d.tenFile,tab:d.tenTab,at:d.capNhat,prods,C,R:Rv};
+  return {file:d.tenFile,tab:d.tenTab,tabs:d.cacTab||[],at:d.capNhat,prods,C,R:Rv};
 }
 const LABELS={"KRILL OIL":"EIKENBI","DẦU GỘI":"NINEMILA"};
 const ratio=(c,r)=>r?`<b class="ratio ${c/r>1?"bad":"ok"}">${(c/r*100).toFixed(1).replace(".",",")}%</b>`:`<b class="ratio">–</b>`;
-async function salesLogin(key){
-  salesErr="";
+let salesKey="";
+async function salesLogin(key,thang){
+  salesErr=""; salesKey=key;
   try{
     if(!SALES_URL){ if(!key){salesErr="Nhập mật khẩu";return} salesData=parseSales(SALES_SNAPSHOT); }
-    else{ const res=await fetch(SALES_URL+"?key="+encodeURIComponent(key)); const j=await res.json(); if(!j.ok){salesErr="Sai mật khẩu";return} salesData=parseSales(j); try{sessionStorage.setItem("kigo-sales",key)}catch(e){} }
+    else{ const res=await fetch(SALES_URL+"?key="+encodeURIComponent(key)+(thang?"&thang="+encodeURIComponent(thang):"")); const j=await res.json(); if(!j.ok){salesErr="Sai mật khẩu";return} salesData=parseSales(j); try{sessionStorage.setItem("kigo-sales",key)}catch(e){} }
   }catch(e){salesErr="Không kết nối được file báo cáo. Thử lại sau."}
 }
 function vSales(){
@@ -709,6 +710,7 @@ function vSales(){
     ${salesData?`<div class="dstats sk"><div><b>${vnd(salesData.C)}</b><span>Tổng chi phí quảng cáo</span></div><div><b>${vnd(salesData.R)}</b><span>Tổng doanh thu</span></div><div><b class="${pc(salesData.C,salesData.R)}">${pct(salesData.C,salesData.R)}</b><span>Chi phí / doanh thu</span></div></div>`:`<div style="height:40px"></div>`}</section>`;
   if(!salesData) return head+`<form class="gate" id="gate"><h3>Nhập mật khẩu</h3><p>Trang này chỉ dành cho Hào và team Sale.</p><input id="pw" type="password" autocomplete="current-password" placeholder="Mật khẩu" aria-label="Mật khẩu"><button type="submit">Xem doanh số</button><div class="err">${esc(salesErr)}</div></form>`;
   const P=salesData.prods, C=salesData.C, Rv=salesData.R, dates=P[0].days.map(x=>x.d);
+  const mchips=salesData.tabs.length>1?`<div class="filters" role="group" aria-label="Chọn tháng">${salesData.tabs.slice(-6).reverse().map(t=>`<button type="button" class="chip" data-thang="${esc(t)}" aria-pressed="${t===salesData.tab}">${esc(t)}</button>`).join("")}</div>`:"";
   const cmp=`<div class="blockhead"><h2>So sánh theo brand</h2></div><table class="tasks stable"><thead><tr><th>Brand</th><th class="n">Chi phí</th><th class="n">Doanh thu</th><th class="n">Chênh lệch</th><th class="n">CP / DT</th></tr></thead><tbody>
    ${P.map(p=>`<tr><td class="ch">${esc(LABELS[p.name]||p.name)}</td>${cl(p.c)}${cl(p.r)}<td class="n ${p.c||p.r?(p.r-p.c<0?"bad":"good"):"z"}">${p.c||p.r?sgn(p.r-p.c):"–"}</td><td class="n ${pc(p.c,p.r)}">${pct(p.c,p.r)}</td></tr>`).join("")}
    <tr class="tot"><td>Tổng</td><td class="n">${vnd(C)}</td><td class="n">${vnd(Rv)}</td><td class="n ${Rv-C<0?"bad":"good"}">${sgn(Rv-C)}</td><td class="n ${pc(C,Rv)}">${pct(C,Rv)}</td></tr></tbody></table>`;
@@ -718,9 +720,10 @@ function vSales(){
    <tr><th>Ngày</th>${groups.map(g=>`<th class="n gs">Chi phí</th><th class="n">Doanh thu</th><th class="n">CP / DT</th>`).join("")}</tr></thead><tbody>
    ${dates.map((d,i)=>`<tr><td class="ch">${d}</td>${groups.map(g=>{const c=g.c(i),r=g.r(i);return `<td class="n gs${c?"":" z"}">${c?vnd(c):"–"}</td>${cl(r)}<td class="n ${pc(c,r)}">${pct(c,r)}</td>`}).join("")}</tr>`).join("")}
    <tr class="tot"><td>Tổng</td>${groups.map(g=>`<td class="n gs">${vnd(g.tc)}</td><td class="n">${vnd(g.tr)}</td><td class="n ${pc(g.tc,g.tr)}">${pct(g.tc,g.tr)}</td>`).join("")}</tr></tbody></table></div>`;
-  return head+cmp+daily+`<p class="snote">Nguồn: file "${esc(salesData.file)}", tab ${esc(salesData.tab)}. ${SALES_URL?"Số liệu tải mới mỗi lần mở trang.":"Bản xem trước dùng số liệu chụp ngày 12/11/2026."} Thang màu CP/DT: dưới 30% xanh · 30% đến dưới 50% vàng · 50% đến dưới 100% đỏ · từ 100% trở lên SOS. "Chưa có DT": ngày có chi phí nhưng chưa có doanh thu.</p>`;
+  return head+mchips+cmp+daily+`<p class="snote">Nguồn: file "${esc(salesData.file)}", tab ${esc(salesData.tab)}. ${SALES_URL?"Số liệu tải mới mỗi lần mở trang.":"Bản xem trước dùng số liệu chụp ngày 12/11/2026."} Thang màu CP/DT: dưới 30% xanh · 30% đến dưới 50% vàng · 50% đến dưới 100% đỏ · từ 100% trở lên SOS. "Chưa có DT": ngày có chi phí nhưng chưa có doanh thu.</p>`;
 }
 document.addEventListener("submit",async e=>{if(e.target.id!=="gate")return;e.preventDefault();await salesLogin($("#pw").value);route()});
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-thang]");if(!b||!salesKey)return;b.textContent="Đang tải…";await salesLogin(salesKey,b.dataset.thang);route()});
 function vSearch(q){
   const n=q.trim().toLowerCase(); const hl=s=>esc(s).replace(new RegExp("("+n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi"),"<mark>$1</mark>");
   const a=ADHOC.filter(t=>[t.ch,t.t,t.desc,t.stText,...t.who.map(nm)].join(" ").toLowerCase().includes(n));
