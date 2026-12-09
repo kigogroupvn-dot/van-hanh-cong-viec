@@ -543,7 +543,7 @@ function vTiktok(){
 function affBlock(a){
   if(!a||!(a.gmv||a.com||a.qty))return "";
   const v=(t,money)=>{const m=/^([\d.,]+)\s*(?:\((.*)\))?/.exec(String(t||"").trim());if(!m)return `<b>${esc(t||"–")}</b>`;return `<b>${esc(m[1])}${money?" ₫":""}</b>${m[2]?`<em>${esc(m[2])}</em>`:""}`};
-  return `<div class="affb"><span class="kicker">Liên kết · nhà sáng tạo${a.ky?" · "+esc(a.ky):""}</span><div class="shopk aff">
+  return `<div class="affb"><span class="kicker">Affiliate${a.ky?" · "+esc(a.ky):""}</span><div class="shopk aff">
     <div class="big"><span>GMV nhờ nhà sáng tạo</span>${v(a.gmv,1)}</div><div><span>Hoa hồng ước tính</span>${v(a.com,1)}</div><div><span>Số món bán ra</span>${v(a.qty)}</div><div><span>SP bán TB/ngày</span>${v(a.avg)}</div><div><span>Hoàn tiền</span>${v(a.ref,1)}</div></div></div>`;
 }
 function shopBlock(){
