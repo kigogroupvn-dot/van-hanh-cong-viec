@@ -354,6 +354,35 @@ i.sos{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;le
 @media(max-width:900px){.dstats{grid-auto-flow:row;grid-template-columns:1fr 1fr;row-gap:12px}.dstats div:nth-child(odd){border-left:none;padding-left:0}
   .boxes a{padding:14px 12px;flex-wrap:wrap;gap:4px 10px;border-top:1px solid var(--rule)}.boxes a:nth-child(odd){border-left:none;padding-left:0}
   .person{grid-template-columns:auto 1fr}.person .n3{grid-column:1/-1;justify-content:flex-start;text-align:left}}
+/* booking KOC */
+.bkpeople{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.bkp{border:1px solid var(--rule);border-radius:14px;padding:20px 22px;display:grid;gap:14px;min-width:0}
+.bkp .pghead{padding-bottom:12px}.bkp .pghead b{font-size:24px}
+.bkbig{display:flex;align-items:baseline;gap:10px}.bkbig strong{font-family:var(--f-head);font-weight:900;font-size:34px;color:var(--crimson);line-height:1}.bkbig span{font-size:13px;color:var(--muted)}
+.bkbig.ok strong{color:#1F7A3A}
+.bkrows{display:grid;gap:7px}.bkrows .cap{font-family:var(--f-head);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--velvet);margin-top:6px}
+.bkr{display:grid;grid-template-columns:86px 1fr 52px;gap:10px;align-items:center;font-size:13.5px}.bkr b{text-align:right;font-weight:700;color:var(--velvet)}.bkr .wbar{min-width:0}
+.bkpipe{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--rule);padding-top:12px}.bkpipe b{color:var(--text);font-weight:700}.bkpipe .bad b,.bkpipe .bad{color:var(--crimson)}
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tier{border:1px solid var(--rule);border-radius:14px;padding:22px;display:grid;gap:10px;align-content:start;min-width:0}
+.tier h3{margin:0;font-family:var(--f-title);font-size:24px;color:var(--velvet)}
+.tier .cost{font-family:var(--f-head);font-weight:900;font-size:18px;color:var(--crimson)}
+.tier ul,.tcommon ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14.5px;line-height:1.5}
+.tier .lab{font-family:var(--f-head);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.tier.mid{border-color:var(--crimson);background:linear-gradient(180deg,var(--misty),#fff 120px)}
+.tcommon{border-left:4px solid var(--crimson);background:var(--paper);border-radius:10px;padding:16px 20px;margin-bottom:16px}.tcommon .kicker{display:block;margin-bottom:8px}
+.bkcost{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.bkcost div{border:1px solid var(--rule);border-radius:12px;padding:16px 18px;min-width:0}.bkcost span{display:block;font-size:12.5px;color:var(--muted)}.bkcost b{display:block;font-family:var(--f-head);font-weight:900;font-size:22px;color:var(--velvet);margin-top:4px;overflow-wrap:anywhere}.bkcost small{display:block;font-size:12.5px;color:var(--muted);margin-top:4px}
+.bkcta{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:28px;border:1.5px solid var(--crimson);border-radius:14px;padding:18px 22px;text-decoration:none;color:inherit;background:#fff}
+.bkcta b{display:block;font-family:var(--f-title);font-size:22px;color:var(--velvet);margin:4px 0}.bkcta small{font-size:13.5px;color:var(--muted)}
+.bkcta .go{font-family:var(--f-head);font-weight:700;font-size:14px;background:var(--crimson);color:#fff;border-radius:8px;padding:11px 20px;white-space:nowrap}.bkcta:hover .go{background:var(--velvet)}
+.bkteam{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.bkt{border:1px solid var(--rule);border-radius:14px;padding:18px 20px;display:grid;gap:10px;align-content:start;min-width:0}
+.bkt .cap{font-family:var(--f-head);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--velvet)}
+.bkt .sub{font-size:12.5px;color:var(--muted)}.bkt .sub b{color:var(--text)}
+.bkm{display:grid;gap:6px}.bkm>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;font-size:13px}.bkm>div span{width:100%;color:var(--muted)}.bkm b{font-family:var(--f-head);font-weight:900;font-size:17px;color:var(--velvet)}.bkm small{color:var(--muted)}.bkm .wbar{min-width:0}
+@media(max-width:1100px){.bkteam{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){.bkteam{grid-template-columns:1fr}.bkcta .go{width:100%;text-align:center}}
+@media(max-width:900px){.bkpeople,.tiers{grid-template-columns:1fr}.bkcost{grid-template-columns:1fr 1fr}.bkcost b{font-size:18px}}
 @media(max-width:900px){
   .bandD .ring{display:none}.dstats{padding:18px 18px 14px}.dstats b{font-size:30px}.dstats div{padding-left:14px}
   .heroE{padding-block:170px 44px;min-height:0}.heroE::before{background-position:70% center}.heroE::after{background:linear-gradient(180deg,rgba(84,10,18,.45),rgba(142,15,11,.93) 52%)}.heroE dl{grid-template-columns:92px 1fr;font-size:15px}
@@ -377,7 +406,7 @@ i.sos{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;le
 <header class="top"><div class="wrap">
   <a href="#trang-chu" aria-label="Trang chủ"><svg class="logo" viewBox="0 0 506 214"><use href="#logo"/></svg></a>
   <nav id="nav" aria-label="Điều hướng">
-    <a href="#trang-chu">Tổng quan</a><a href="#ke-hoach">Kế hoạch</a><a href="#bao-cao">Báo cáo tuần</a><a href="#task-phat-sinh">Task phát sinh</a><a href="#task-daily">Task daily</a><a href="#doanh-so">Doanh số 🔒</a><a href="#bao-cao-tiktok">Báo cáo Tiktok</a>
+    <a href="#trang-chu">Tổng quan</a><a href="#ke-hoach">Kế hoạch</a><a href="#bao-cao">Báo cáo tuần</a><a href="#task-phat-sinh">Task phát sinh</a><a href="#task-daily">Task daily</a><a href="#booking-koc">Booking KOC</a><a href="#doanh-so">Doanh số 🔒</a><a href="#bao-cao-tiktok">Báo cáo Tiktok</a>
   </nav>
   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Tìm task, kênh, người…" aria-label="Tìm kiếm"></label>
 </div></header>
@@ -741,8 +770,100 @@ function vSearch(q){
   ${d.map(x=>`<div class="r"><b>${hl(x.ch)}</b><span class="st run">${esc(goalTxt(x))}</span><p>${hl(x.t)}</p><small>Task daily · ${hl(nm(x.who))}</small></div>`).join("")}${!a.length&&!d.length?`<p class="empty">Không tìm thấy việc nào.</p>`:""}</div>`;
 }
 
+/* ===== BOOKING KOC (tab "Booking KOC" + tab "Chỉ tiêu booking") =====
+   Chỉ tiêu theo tháng = số KOC đăng video ĐẠT CHUẨN (Hào chấm), tính theo tháng của cột "Ngày đăng".
+   Tháng không trọn (Áp dụng từ / Đến hết giữa tháng) thì chỉ tiêu tự chia theo số ngày. */
+let BOOK=[], BKPI=[], bkMonth=null;
+const BK_BUDGET=30000000; /* ngân sách cast mỗi tháng (chưa gồm mẫu) */
+const BK_TIERS=["Freecast","Mini cast","Mid cast"], BK_PRODS=["Gội nâu","Serum","Tẩy TBC"];
+const BK_SAMPLE={"Gội nâu":280000,"Serum":209500,"Tẩy TBC":159500}; /* 50% giá ra mắt: 560.000 · 419.000 · 319.000 */
+const BK_COMMON=["Hình ảnh sang, sạch, đủ sáng; bối cảnh gọn gàng, hợp mood Ninemila.","Quay chuyển cảnh, ghép nhiều cảnh, có cảnh khoe tóc đẹp (hất tóc, vuốt tóc, cận chân tóc, tóc bóng mượt).","Không quay one-shot (một cảnh liền). Chỉ ngoại lệ khi KOC có GMV lịch sử rất cao và Hào duyệt riêng.","Gắn giỏ đúng sản phẩm của shop Ninemilavn trên Tiktok Shop.","Gửi mã quảng cáo cho shop để chạy quảng cáo video."];
+const BK_RULES=["Mọi thao tác chỉ làm trên file Booking KOC (nút Mở file ở đầu trang). Mỗi KOC 1 dòng.","Trước khi mời, tìm ID kênh trong file. ID ghi chữ thường, không @. ID bị trùng sẽ tô đỏ; người ghi trước giữ KOC, người sau xóa dòng của mình.","Cập nhật cột Trạng thái ngay khi có thay đổi: Đã liên hệ → Đang thương lượng → Chốt - chờ gửi mẫu → Đã gửi mẫu → Đã đăng (hoặc Từ chối / Bùng).","Chỉ tính KOC có video Hào chấm \"Đạt\". Video tính vào tháng của Ngày đăng.","Tháng không trọn (bắt đầu hoặc kết thúc giữa tháng) thì chỉ tiêu tự chia theo số ngày.","Cát-xê và mẫu tính vào tháng của Ngày gửi mẫu. Mẫu tính 50% giá ra mắt: gội nâu 280.000 ₫ · serum 209.500 ₫ · tẩy TBC 159.500 ₫, ngoài cát-xê.","Mid cast phải được Hào duyệt trước khi chốt cát-xê.","Cập nhật cột GMV của từng video mỗi thứ Hai, lấy từ Trung tâm Affiliate Tiktok Shop."];
+const BK_TIER_INFO={
+  "Freecast":{cost:"0 ₫ cast · chỉ gửi mẫu + hoa hồng 8%",kenh:["Kênh làm đẹp, chăm tóc hoặc lifestyle nữ.","Đã có video gắn giỏ bán hàng gần đây.","Video gần đây đạt chuẩn hình ảnh chung bên trên."],cam:["1 video, đăng trong 7 ngày sau khi nhận mẫu.","Không đăng đúng hạn: ghi Bùng, không mời lại."]},
+  "Mini cast":{cost:"Cát-xê tối đa 500.000 ₫/KOC + mẫu",kenh:["Video gần đây có quay chuyển cảnh, ghép cảnh, hình ảnh đẹp đều tay.","Lượt xem ổn định, không lên xuống thất thường.","Kênh làm đẹp, chăm tóc hoặc lifestyle nữ."],cam:["Tối thiểu 1 video, đăng trong 7 ngày sau khi nhận mẫu.","Gửi bản nháp cho người phụ trách xem trước khi đăng."]},
+  "Mid cast":{cost:"Cát-xê khoảng 2.500.000 ₫/KOC + mẫu",kenh:["Hình ảnh chuyên nghiệp, có dấu ấn riêng; đã bán tốt ngành làm đẹp trên Tiktok Shop.","Hào duyệt KOC trước khi chốt cát-xê.","Ưu tiên KOC có thể làm thêm video về sau."],cam:["Tối thiểu 1 video, đăng đúng lịch đã chốt.","Gửi kịch bản và bản nháp để duyệt trước khi đăng.","Bắt buộc gửi mã quảng cáo."]}
+};
+const bkId=s=>String(s||"").trim().toLowerCase().replace(/^https?:\/\/(www\.)?tiktok\.com\//,"").replace(/^@/,"").replace(/[/?].*$/,"").trim();
+const bkSt=s=>{s=norm(s);return /^đã đăng/.test(s)?"posted":/^đã gửi/.test(s)?"sent":/^chốt/.test(s)?"closed":/^đang/.test(s)?"nego":/^đã liên/.test(s)?"contact":/^từ chối/.test(s)?"no":/^bùng/.test(s)?"ghost":s?"contact":""};
+const bkOk=x=>/^đạt/i.test(x.ok);
+const bkKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+const bkLabel=k=>"Tháng "+(+k.slice(5))+"/"+k.slice(0,4);
+function bkTarget(row,mk){
+  const y=+mk.slice(0,4),m=+mk.slice(5)-1,m0=new Date(y,m,1),m1=new Date(y,m+1,0),days=m1.getDate();
+  const a=row.from&&row.from>m0?row.from:m0, b=row.to&&row.to<m1?row.to:m1;
+  if(b<a)return 0; const r=(Math.round((b-a)/DAY)+1)/days; return r;
+}
+function bkTargets(who,mk){
+  const t={total:0};[...BK_TIERS,...BK_PRODS].forEach(k=>t[k]=0);
+  const raw={};BK_PRODS.forEach(p=>raw[p]=0);
+  BKPI.filter(r=>r.who===who).forEach(r=>{const f=bkTarget(r,mk);if(!f)return;BK_TIERS.forEach(k=>t[k]+=Math.round((r.n[k]||0)*f));BK_PRODS.forEach(p=>raw[p]+=(r.n[p]||0)*f)});
+  t.total=BK_TIERS.reduce((a,k)=>a+t[k],0);
+  /* chia chỉ tiêu sản phẩm cho khớp tổng (làm tròn theo phần dư lớn nhất) */
+  const rs=BK_PRODS.reduce((a,p)=>a+raw[p],0);
+  if(rs){const ex=BK_PRODS.map(p=>({p,v:raw[p]/rs*t.total}));ex.forEach(e=>t[e.p]=Math.floor(e.v));let left=t.total-ex.reduce((a,e)=>a+Math.floor(e.v),0);
+    ex.sort((a,b)=>(b.v%1)-(a.v%1)).forEach(e=>{if(left>0){t[e.p]++;left--}})}
+  return t;
+}
+function bkMonths(){
+  const s=new Set([bkKey(TODAY)]);BKPI.forEach(r=>{if(r.from&&r.from<=TODAY){const d=new Date(r.from.getFullYear(),r.from.getMonth(),1);while(d<=TODAY){s.add(bkKey(d));d.setMonth(d.getMonth()+1)}}});
+  BOOK.forEach(x=>x.posted&&s.add(bkKey(x.posted)));return [...s].sort();
+}
+function vBooking(){
+  const months=bkMonths(), mk=bkMonth&&months.includes(bkMonth)?bkMonth:bkKey(TODAY), cur=mk===bkKey(TODAY);
+  const inM=d=>d&&bkKey(d)===mk;
+  const who=[...new Set([...BKPI.map(r=>r.who),...BOOK.map(x=>x.who).filter(Boolean)])];
+  const done=BOOK.filter(x=>x.st==="posted"&&bkOk(x)&&inM(x.posted));
+  const late=BOOK.filter(x=>(x.st==="sent"||x.st==="closed")&&x.due&&x.due<TODAY&&!x.posted);
+  const waiting=BOOK.filter(x=>x.st==="posted"&&!x.ok);
+  const idc={};BOOK.forEach(x=>{if(x.id)idc[x.id]=(idc[x.id]||[]).concat(x)});const dups=Object.entries(idc).filter(([,a])=>a.length>1);
+  const open=BOOK.filter(x=>["contact","nego","closed","sent"].includes(x.st));
+  const T=who.reduce((a,k)=>a+bkTargets(k,mk).total,0);
+  const cast=BOOK.filter(x=>inM(x.sent)||(!x.sent&&x.st==="closed"&&inM(x.add))).reduce((a,x)=>a+x.fee,0);
+  const samples=BOOK.filter(x=>inM(x.sent)), sampleCost=samples.reduce((a,x)=>a+(BK_SAMPLE[x.prod]||0),0);
+  const gmv=BOOK.filter(x=>inM(x.posted)).reduce((a,x)=>a+(x.gmv||0),0);
+  const person=k=>{const t=bkTargets(k,mk),D=done.filter(x=>x.who===k),c=f=>D.filter(f).length,mine=BOOK.filter(x=>x.who===k);
+    const row=(lab,d,tg)=>`<div class="bkr"><span>${esc(lab)}</span>${pbar(d,tg)}<b>${d}/${tg}</b></div>`;
+    const pp=[["contact","đang liên hệ"],["nego","thương lượng"],["closed","chốt, chờ gửi mẫu"],["sent","đã gửi mẫu"]].map(([s,l])=>`<span><b>${mine.filter(x=>x.st===s).length}</b> ${l}</span>`).join("");
+    const lt=late.filter(x=>x.who===k).length, wt=waiting.filter(x=>x.who===k).length;
+    return `<article class="bkp"><a class="pghead" href="#${k}"><span class="av">${PEOPLE[k]?PEOPLE[k].i:esc(nm(k)).slice(0,2)}</span><div><b>${esc(nm(k))}</b><small>${esc(PEOPLE[k]?PEOPLE[k].role:"")}</small></div></a>
+      <div class="bkbig${t.total&&D.length>=t.total?" ok":""}"><strong>${D.length}/${t.total}</strong><span>video đạt chuẩn · ${esc(bkLabel(mk))}</span></div>${pbar(D.length,t.total)}
+      <div class="bkrows"><span class="cap">Theo hạng</span>${BK_TIERS.map(h=>row(h,c(x=>x.tier===h),t[h])).join("")}<span class="cap">Theo sản phẩm</span>${BK_PRODS.map(p=>row(p,c(x=>x.prod===p),t[p])).join("")}</div>
+      <div class="bkpipe">${pp}${lt?`<span class="bad"><b>${lt}</b> quá hạn đăng</span>`:""}${wt?`<span><b>${wt}</b> chờ Hào chấm</span>`:""}</div></article>`};
+  const attn=[...late.map(x=>({b:`@${x.id||x.name} · quá hạn đăng ${-daysTo(x.due)} ngày`,s:`${nm(x.who)} · ${x.tier||"?"} · ${x.prod||"?"} · hạn ${fmtD(x.due)}`,c:"a-late"})),
+    ...dups.map(([id,a])=>({b:`@${id} bị ghi trùng ${a.length} lần`,s:"Người ghi: "+a.map(x=>nm(x.who)+(x.add?" ("+fmtD(x.add)+")":"")).join(", ")+". Người ghi trước giữ KOC.",c:"a-late"})),
+    ...waiting.map(x=>({b:`@${x.id||x.name} đã đăng, chờ Hào chấm đạt chuẩn`,s:`${nm(x.who)} · ${x.tier||"?"} · ${x.prod||"?"}${x.posted?" · đăng "+fmtD(x.posted):""}`,c:"a-soon",l:x.link}))];
+  const su=(window.CONFIG||{}).sheetUrl||"", sheet=su?su.replace(/\/edit.*$/,"/edit#gid=1108"):"";
+  return band(" / Booking KOC","Ninemila · Tiktok Shop","Booking KOC","Mỗi người tự làm trọn từ tìm KOC, mời, gửi mẫu đến khi video lên. Chỉ tiêu tính theo số KOC đăng video đạt chuẩn trong tháng.",
+      [[`${done.length}/${T}`,"video đạt chuẩn "+(cur?"tháng này":bkLabel(mk).toLowerCase())],[open.length,"KOC đang xử lý"],[late.length,"quá hạn đăng"]])
+   +(sheet?`<a class="bkcta" href="${esc(sheet)}" target="_blank" rel="noopener"><div><span class="kicker">File làm việc</span><b>Booking KOC · Google Sheets</b><small>Mọi thao tác chỉ làm trên file này: ghi tên KOC, cập nhật trạng thái, dán link video. Web tự đọc và tính.</small></div><span class="go">Mở file ↗</span></a>`:"")
+   +(months.length>1?`<div class="filters" role="group" aria-label="Chọn tháng">${months.slice(-6).map(m=>`<button type="button" class="chip" data-bkm="${m}" aria-pressed="${m===mk}">${bkLabel(m)}</button>`).join("")}</div>`:"")
+   /* 1 · cả team */
+   +(()=>{const TT={};[...BK_TIERS,...BK_PRODS].forEach(k=>TT[k]=who.reduce((a,w)=>a+bkTargets(w,mk)[k],0));
+     const sBud=BK_PRODS.reduce((a,p)=>a+TT[p]*BK_SAMPLE[p],0);
+     const row=(lab,d,tg)=>`<div class="bkr"><span>${esc(lab)}</span>${pbar(d,tg)}<b>${d}/${tg}</b></div>`;
+     const mrow=(lab,d,tg)=>`<div class="bkm"><div><span>${esc(lab)}</span><b>${vnd(d)}</b><small>tối đa ${vnd(tg)}</small></div>${pbar(d,tg)}</div>`;
+     return `<div class="blockhead"><h2><span class="num">1</span>Chỉ tiêu cả team · ${esc(bkLabel(mk))}</h2><span class="wklab">${cur&&T<50?"Tháng không trọn: chỉ tiêu chia theo số ngày":"50 KOC/tháng"}</span></div>
+     <div class="bkteam">
+       <div class="bkt"><span class="cap">Tổng KOC đăng video đạt chuẩn</span><div class="bkbig${T&&done.length>=T?" ok":""}"><strong>${done.length}/${T}</strong><span>KOC</span></div>${pbar(done.length,T)}<small class="sub">GMV từ video trong tháng: <b>${vnd(gmv)}</b></small></div>
+       <div class="bkt"><span class="cap">Theo hạng</span><div class="bkrows">${BK_TIERS.map(h=>row(h,done.filter(x=>x.tier===h).length,TT[h])).join("")}</div></div>
+       <div class="bkt"><span class="cap">Theo sản phẩm</span><div class="bkrows">${BK_PRODS.map(p=>row(p,done.filter(x=>x.prod===p).length,TT[p])).join("")}</div><small class="sub">Tỉ lệ 40% gội nâu · 30% serum · 30% tẩy TBC</small></div>
+       <div class="bkt"><span class="cap">Ngân sách tối đa</span>${mrow("Cát-xê",cast,BK_BUDGET)}${mrow(`Mẫu (${samples.length} mẫu đã gửi)`,sampleCost,sBud)}<small class="sub">Tổng tối đa <b>${vnd(BK_BUDGET+sBud)}</b></small></div>
+     </div>`})()
+   /* 2 · từng người */
+   +`<div class="blockhead"><h2><span class="num">2</span>Chỉ tiêu từng nhân sự</h2><span class="wklab">Trang = Linh · Phương bằng một nửa</span></div>
+     ${who.length?`<div class="bkpeople">${who.map(person).join("")}</div>`:`<p class="empty">Chưa có chỉ tiêu booking.</p>`}
+     ${attn.length?`<h3 class="rh">Cần xử lý</h3><div class="attn"><div class="agrp a-late">${attn.map(a=>`<div class="arow"><div><b>${esc(a.b)}</b><span>${esc(a.s)}</span></div><div class="aright">${a.l?`<a class="lk" href="${esc(a.l)}" target="_blank" rel="noopener">Xem video ↗</a>`:""}</div></div>`).join("")}</div></div>`:""}`
+   /* 3 · lưu ý */
+   +`<div class="blockhead"><h2><span class="num">3</span>Lưu ý</h2></div>
+     <div class="tcommon"><span class="kicker">Quy tắc tính & cách làm</span><ul>${BK_RULES.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+     <div class="tcommon"><span class="kicker">Chuẩn chung cho mọi video</span><ul>${BK_COMMON.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
+     <h3 class="rh">Yêu cầu theo hạng KOC</h3>
+     <div class="tiers">${BK_TIERS.map(h=>{const i=BK_TIER_INFO[h];return `<div class="tier${h==="Mid cast"?" mid":""}"><span class="kicker">${h==="Freecast"?"30 KOC/tháng":h==="Mini cast"?"15 KOC/tháng":"5 KOC/tháng"}</span><h3>${esc(h)}</h3><span class="cost">${esc(i.cost)}</span><span class="lab">Yêu cầu kênh</span><ul>${i.kenh.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><span class="lab">Cam kết</span><ul>${i.cam.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`}).join("")}</div>`;
+}
+
 /* ===== ROUTER ===== */
-const NAV={"ke-hoach":"ke-hoach","bao-cao":"bao-cao","task-phat-sinh":"task-phat-sinh","task-daily":"task-daily","doanh-so":"doanh-so","bao-cao-san":"bao-cao-tiktok","bao-cao-tiktok":"bao-cao-tiktok"};
+const NAV={"ke-hoach":"ke-hoach","bao-cao":"bao-cao","task-phat-sinh":"task-phat-sinh","task-daily":"task-daily","booking-koc":"booking-koc","doanh-so":"doanh-so","bao-cao-san":"bao-cao-tiktok","bao-cao-tiktok":"bao-cao-tiktok"};
 function route(){
   let h=(location.hash||"#trang-chu").slice(1); const q=$("#q").value.trim();
   if(h==="phan-cong"||h==="nhan-su")h="task-phat-sinh";
@@ -753,6 +874,7 @@ function route(){
   else if(h==="bao-cao")html=vReport();
   else if(h==="task-phat-sinh")html=vAdhoc();
   else if(h==="task-daily")html=vDaily();
+  else if(h==="booking-koc")html=vBooking();
   else if(h==="doanh-so")html=vSales();
   else if(h==="bao-cao-san"||h==="bao-cao-tiktok")html=vTiktok();
   else html=vHome();
@@ -766,7 +888,7 @@ let qt;$("#q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(rout
 document.addEventListener("click",e=>{const g=(a)=>e.target.closest("[data-"+a+"]");let b;
   if(b=g("wk")){rWk=b.dataset.wk;route()}else if(b=g("dwk")){dWk=b.dataset.dwk;route()}
   else if(b=g("af")){aFilter=b.dataset.af;route()}else if(b=g("aw")){aWho=b.dataset.aw;route()}
-  else if(b=g("bf")){bFilter=b.dataset.bf;route()}});
+  else if(b=g("bf")){bFilter=b.dataset.bf;route()}else if(b=g("bkm")){bkMonth=b.dataset.bkm;route()}});
 route();
 
 /* ===== ĐỌC GOOGLE SHEETS ===== */
@@ -801,6 +923,9 @@ async function loadAll(){
     try{const nv=v=>{v=String(v||"").trim();if(!v)return null;const x=+v.replace(/\./g,"").replace(",",".");return isNaN(x)?null:x};
       ADS=(await tab(id,"Báo cáo ads Tiktok",["Ngày báo cáo","Chiến dịch"])).filter(r=>col(r,"Chiến dịch")).map(r=>{const o={d:dd(col(r,"Ngày báo cáo")),ky:col(r,"Kỳ số liệu"),name:col(r,"Chiến dịch"),obj:col(r,"Mục tiêu tối ưu"),eval:col(r,"Đánh giá"),overall:col(r,"Đánh giá chung"),kpiName:col(r,"KPI chỉ số"),m:{}};
         ADS_FIELDS.forEach(([k,h])=>o.m[k]=nv(col(r,h)));o.budget=nv(col(r,"Ngân sách"));o.kpiRaw=col(r,"KPI dự kiến");o.phase=col(r,"Giai đoạn plan");o.kpiSpend=nv(col(r,"KPI ứng với"));return o}).filter(x=>x.d)}catch(e){ADS=[]}
+    try{const money=v=>+String(v||"").replace(/[^0-9]/g,"")||0;
+      BOOK=(await tab(id,"Booking KOC",["Người phụ trách","ID kênh"])).filter(r=>col(r,"ID kênh")||col(r,"Tên KOC")).map(r=>({add:dd(col(r,"Ngày ghi tên")),who:one(col(r,"Người phụ trách")),name:col(r,"Tên KOC"),id:bkId(col(r,"ID kênh")),tier:col(r,"Hạng"),prod:col(r,"Sản phẩm"),fee:money(col(r,"Cát-xê")),st:bkSt(col(r,"Trạng thái")),sent:dd(col(r,"Ngày gửi mẫu")),due:dd(col(r,"Hạn đăng")),posted:dd(col(r,"Ngày đăng")),link:links(col(r,"Link video"))[0]||"",ok:col(r,"Đạt chuẩn"),gmv:money(col(r,"GMV")),n:col(r,"Ghi chú")}));
+      BKPI=(await tab(id,"Chỉ tiêu booking",["Người","Freecast"])).filter(r=>col(r,"Người")).map(r=>({who:one(col(r,"Người")),from:dd(col(r,"Áp dụng từ")),to:dd(col(r,"Đến hết")),n:Object.fromEntries([...BK_TIERS,...BK_PRODS].map(k=>[k,+String(col(r,k)).replace(",",".")||0]))}))}catch(e){BOOK=[];BKPI=[]}
     CAL=cal; PEOPLE=people; LOADED=true;
     const now=new Date(); SOURCE_NOTE="Dữ liệu cập nhật lúc "+String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0")+" "+fmtD(now)+"/"+now.getFullYear();
   }catch(e){ SOURCE_NOTE="Chưa đọc được Google Sheets ("+e.message+"). Thử tải lại trang."; }
