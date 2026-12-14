@@ -837,6 +837,7 @@ function vBooking(){
   return band(" / Booking KOC","Ninemila · Tiktok Shop","Booking KOC","Mỗi người tự làm trọn từ tìm KOC, mời, gửi mẫu đến khi video lên. Chỉ tiêu tính theo số KOC đăng video đạt chuẩn trong tháng.",
       [[`${done.length}/${T}`,"video đạt chuẩn "+(cur?"tháng này":bkLabel(mk).toLowerCase())],[open.length,"KOC đang xử lý"],[late.length,"quá hạn đăng"]])
    +(sheet?`<a class="bkcta" href="${esc(sheet)}" target="_blank" rel="noopener"><div><span class="kicker">File làm việc</span><b>Booking KOC · Google Sheets</b><small>Mọi thao tác chỉ làm trên file này: ghi tên KOC, cập nhật trạng thái, dán link video. Web tự đọc và tính.</small></div><span class="go">Mở file ↗</span></a>`:"")
+   +`<a class="bkcta" href="huong-dan-booking-koc/" target="_blank" rel="noopener"><div><span class="kicker">File hướng dẫn</span><b>Hướng dẫn booking KOC · 14 trang</b><small>Quy trình 7 bước, cách tìm và kiểm tra KOC trên hệ thống, kịch bản nhắn tin mẫu, việc cần làm sau khi chốt.</small></div><span class="go">Xem slide ↗</span></a>`
    +(months.length>1?`<div class="filters" role="group" aria-label="Chọn tháng">${months.slice(-6).map(m=>`<button type="button" class="chip" data-bkm="${m}" aria-pressed="${m===mk}">${bkLabel(m)}</button>`).join("")}</div>`:"")
    /* 1 · cả team */
    +(()=>{const TT={};[...BK_TIERS,...BK_PRODS].forEach(k=>TT[k]=who.reduce((a,w)=>a+bkTargets(w,mk)[k],0));
