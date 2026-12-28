@@ -307,6 +307,18 @@ footer .wrap{border-top:1px solid var(--rule);padding-block:28px 40px;font-size:
 .plinks{display:flex;flex-wrap:wrap;gap:6px 4px}.plan h3 a{color:inherit;text-decoration:none}.plan h3 a:hover{color:var(--crimson)}
 .plan .meta b.stx{font-family:var(--f-body,inherit);font-weight:600;font-size:14px;color:var(--velvet)}
 .chip.sm{font-size:12.5px;padding:4px 12px}
+/* Trang Công việc: nhãn Daily / Phát sinh */
+.tag{display:inline-block;font-family:var(--f-head);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.tag.ps{background:var(--crimson);color:var(--white)}
+.tag.d{background:var(--misty);color:var(--velvet)}
+.tasks.wk td.kind{width:96px}
+.tasks.wk tr.k-ps td{background:#FFF9F8}
+.tasks.wk tr.k-ps.late td:first-child{box-shadow:inset 3px 0 0 var(--crimson)}
+.tasks.wk b.tt{font-family:var(--f-title);font-size:17px;color:var(--velvet);display:block;line-height:1.3}
+.tasks.wk .c-bar{width:200px}.tasks.wk .c-goal{width:150px}
+.tasks small.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tasks small.pct b{color:var(--velvet)}
+@media (max-width:760px){.tasks.wk thead{display:none}.tasks.wk tr{display:block;padding:12px 0;border-bottom:1px solid var(--rule)}.tasks.wk td{display:block;border:0;padding:4px 0}.tasks.wk td.kind{width:auto}.tasks.wk .c-bar{width:auto}}
 .atable td b.tt{font-weight:600;color:var(--text)}.atable td.due{white-space:nowrap}.atable small.dsub{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
 .badge{display:inline-block;font-family:var(--f-head);font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:3px 8px;margin-bottom:6px}
 .b-doing{background:var(--misty);color:var(--crimson)}.b-done{background:#E3F1E4;color:#276B35}.b-huy{background:#EEE;color:var(--muted);text-decoration:line-through}
@@ -406,7 +418,7 @@ i.sos{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;le
 <header class="top"><div class="wrap">
   <a href="#trang-chu" aria-label="Trang chủ"><svg class="logo" viewBox="0 0 506 214"><use href="#logo"/></svg></a>
   <nav id="nav" aria-label="Điều hướng">
-    <a href="#trang-chu">Tổng quan</a><a href="#ke-hoach">Kế hoạch</a><a href="#bao-cao">Báo cáo tuần</a><a href="#task-phat-sinh">Task phát sinh</a><a href="#task-daily">Task daily</a><a href="#booking-koc">Booking KOC</a><a href="#doanh-so">Doanh số 🔒</a><a href="#bao-cao-tiktok">Báo cáo Tiktok</a>
+    <a href="#trang-chu">Tổng quan</a><a href="#ke-hoach">Kế hoạch</a><a href="#bao-cao">Báo cáo tuần</a><a href="#cong-viec">Công việc</a><a href="#booking-koc">Booking KOC</a><a href="#doanh-so">Doanh số 🔒</a><a href="#bao-cao-tiktok">Báo cáo Tiktok</a>
   </nav>
   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Tìm task, kênh, người…" aria-label="Tìm kiếm"></label>
 </div></header>
@@ -423,7 +435,7 @@ i.sos{display:inline-block;font-style:normal;font-size:10.5px;font-weight:800;le
    - ADHOC : tab "Task phát sinh"    → việc làm một lần / chạy dài, có hạn
    - DAILY : tab "Task daily"        → việc đăng bài định kỳ, chỉ tiêu theo ngày/tuần
    - LOG   : tab "Nhật ký đăng bài"  → mỗi bài đăng 1 dòng, web tự đếm cho DAILY */
-let ADS=[], SHOP=[], BOD=[], PEOPLE={}, NAMES={}, PLANS=[], ADHOC=[], ADHOC_ALL=[], DAILY=[], DAILY_ALL=[], LOG=[], CAL={};
+let ADS=[], SHOP=[], BOD=[], PEOPLE={}, NAMES={}, PLANS=[], ADHOC=[], ADHOC_ALL=[], DAILY=[], DAILY_ALL=[], LOG=[], CAL={}, KHOV=[], KHOB=[];
 let LOADED=false, SOURCE_NOTE="Đang tải dữ liệu…";
 
 /* ===== HELPERS ===== */
@@ -475,11 +487,14 @@ function stat(d,wk=CUR_WK){
     const done=P.filter(p=>p.done).length, target=P.length, exp=cur?P.filter(p=>p.d<=TODAY).length:target;
     return {done,target,exp,today:P.filter(p=>+p.d===+TODAY&&p.done).length,links:P.flatMap(p=>p.links),dates:P.map(p=>fmtD(p.d)),behind:exp>0&&done<exp};
   }
-  const L=LOG.filter(l=>l.who===d.who&&norm(l.ch)===norm(d.ch)&&wkKey(monday(l.d))===wk);
+  /* Nguồn "Kho video": đếm số dòng tab Kho video theo Người dựng + tuần của Ngày dựng */
+  const L=d.kho?KHOV.filter(v=>v.who===d.who&&wkKey(monday(v.d))===wk)
+                :LOG.filter(l=>l.who===d.who&&norm(l.ch)===norm(d.ch)&&wkKey(monday(l.d))===wk);
   const target=d.target?(d.per==="ngày"?d.target*7:d.target):0;
   const passed=cur?dayIdx()+1:7;
   const exp=!target?0:(d.per==="ngày"?d.target*passed:Math.floor(d.target*passed/7));
-  const cnt=a=>a.reduce((n,l)=>n+Math.max(1,l.links.length),0), done=cnt(L);
+  /* Nguồn "Nhật ký (mỗi dòng 1 bài)": 1 dòng = 1 bài dù dán nhiều link (vd 1 bài đăng 2 page) */
+  const cnt=a=>d.kho||d.perRow?a.length:a.reduce((n,l)=>n+Math.max(1,l.links.length),0), done=cnt(L);
   return {done,target,exp,today:cnt(L.filter(l=>+l.d===+TODAY)),links:L.flatMap(l=>l.links),notes:L.filter(l=>l.n).map(l=>fmtD(l.d)+": "+l.n),behind:exp>0&&done<exp};
 }
 const goalTxt=d=>d.cal?"Theo lịch content":d.target?`${d.target} bài/${d.per}`:"Không đặt chỉ tiêu";
@@ -517,9 +532,9 @@ function vHome(){
     <dl><dt>Phạm vi</dt><dd>Nội bộ vận hành Kigo Group</dd><dt>Phụ trách</dt><dd>Hào – Leader Marketing</dd><dt>Mục đích</dt><dd>Tổng hợp kế hoạch, báo cáo và theo dõi trực tiếp tiến độ công việc, kết quả doanh số.</dd></dl></div></section>
     <section class="bandE bleed"><div class="boxes">
       <a href="#ke-hoach"><b>${PLANS.length}</b><span>kế hoạch</span></a>
-      <a href="#task-phat-sinh"><b>${open.length}</b><span>task phát sinh đang làm${lateT.length?` · <em>${lateT.length} trễ hạn</em>`:""}</span></a>
-      <a href="#task-daily"><b>${ws.d}/${ws.t}</b><span>bài đăng tuần này</span></a>
-      <a href="#task-daily"><b>${todayN}</b><span>bài đăng hôm nay</span></a></div><small>${esc(SOURCE_NOTE)}.</small></section>
+      <a href="#cong-viec"><b>${open.length}</b><span>task phát sinh đang làm${lateT.length?` · <em>${lateT.length} trễ hạn</em>`:""}</span></a>
+      <a href="#cong-viec"><b>${ws.d}/${ws.t}</b><span>bài đăng tuần này</span></a>
+      <a href="#cong-viec"><b>${todayN}</b><span>bài đăng hôm nay</span></a></div><small>${esc(SOURCE_NOTE)}.</small></section>
     ${bodBlock()}
     ${homeReports()}
     <div class="two"><div><div class="blockhead"><h2>Cần chú ý</h2></div><div class="attn">${attn}</div></div>
@@ -698,14 +713,74 @@ function vDaily(){
   +`<div class="blockhead"><h2>Nhật ký đăng bài · tuần ${wkRange(wk)}</h2></div>${logList(recent)}`;
 }
 
+/* ===== CÔNG VIỆC (gộp Task daily + Task phát sinh, mỗi người 1 khối) ===== */
+let wFilter="all", wWho="all";
+/* Task phát sinh kênh "Kho bài sỉ": tiến độ đọc từ tab Kho bài sỉ */
+function khoProg(t){
+  if(!/kho bài/i.test(t.ch))return null;
+  const R=KHOB.filter(r=>t.who.includes(r.who));
+  return {tot:R.length,idea:R.filter(r=>r.idea).length,ok:R.filter(r=>/^duyệt/i.test(r.ok)).length,done:R.filter(r=>r.img.length&&r.done).length};
+}
+function workTable(ad,dl,wk=CUR_WK){
+  if(!ad.length&&!dl.length)return `<p class="empty">Không có việc nào.</p>`;
+  const cur=wk===CUR_WK;
+  const psRow=t=>{const kp=khoProg(t);return `<tr class="k-ps${isLate(t)?" late":""}">
+    <td class="kind"><span class="tag ps">Phát sinh</span></td>
+    <td><b class="tt">${esc(t.t)}</b>${t.ch||t.brand?`<small>${esc([t.ch,t.brand].filter(Boolean).join(" · "))}</small>`:""}${t.desc?`<small class="clamp" title="${esc(t.desc)}">${esc(t.desc)}</small>`:""}${t.deliver?`<small>Cần nộp: ${esc(t.deliver)}</small>`:""}${t.plan?`<small><a class="lk" href="${esc(t.plan)}" target="_blank" rel="noopener">Mở file làm việc ↗</a></small>`:""}</td>
+    <td class="due">${dueTag(t)}</td>
+    <td>${kp?`${pbar(kp.done,kp.tot)}<small class="pct"><b>${kp.done}/${kp.tot}</b> bài xong · ${kp.idea} ý tưởng · ${kp.ok} đã duyệt</small>`:`<span class="badge b-${t.state}">${{done:"Done",doing:"Doing",huy:"Hủy"}[t.state]}</span>`}</td>
+    <td class="stxt">${t.stText?`<span class="upd">${esc(t.stText)}</span>`:`<span class="z upd">Chưa cập nhật tình hình</span>`}${t.n?`<small class="warn">Vướng mắc: ${esc(t.n)}</small>`:""}${t.links.length?`<small>${lks(t.links)}</small>`:""}</td></tr>`};
+  const dRow=d=>{const s=stat(d,wk);return `<tr class="k-d">
+    <td class="kind"><span class="tag d">Daily</span></td>
+    <td><b class="tt">${esc(d.ch)}</b><small>${esc(d.t)}${d.cal?" · tự lấy từ lịch content":d.kho?" · đếm ở tab Kho video":""}</small>${d.note?`<small class="clamp" title="${esc(d.note)}">${esc(d.note)}</small>`:""}</td>
+    <td class="goal">${esc(goalTxt(d))}${cur&&!s.manual?`<small>Hôm nay: ${s.today}</small>`:""}</td>
+    <td>${s.manual?(s.ok==null?`<span class="z">Chưa xác nhận</span>`:`<span class="badge ${s.ok?"b-done":"b-doing"}">${s.ok?"✓ Đủ":"Thiếu"}</span>`)+`<small>Hào tích xác nhận</small>`
+      :s.target?`${pbar(s.done,s.target)}<small class="pct${s.behind?" bad":""}"><b>${s.done}/${s.target}</b> · ${Math.round(s.done/s.target*100)}%${s.behind?` · lẽ ra ${s.exp}`:""}</small>`:`<b>${s.done}</b> <small>bài</small>`}</td>
+    <td class="pnote">${cur&&d.pnote?`<span>${esc(d.pnote)}</span>`:""}${(s.notes||[]).map(n=>`<small>${esc(n)}</small>`).join("")}${!(cur&&d.pnote)&&!(s.notes&&s.notes.length)?(s.behind?`<span class="z">Chưa ghi lý do chậm</span>`:`<span class="z">–</span>`):""}</td></tr>`};
+  return `<table class="tasks wk"><thead><tr><th class="c-kind">Loại</th><th>Việc</th><th class="c-goal">Chỉ tiêu · hạn</th><th class="c-bar">Tiến độ</th><th class="c-note">Cập nhật · ghi chú</th></tr></thead>
+    <tbody>${ad.map(psRow).join("")}${dl.map(dRow).join("")}</tbody></table>`;
+}
+function workKeys(){
+  const ks=Object.keys(PEOPLE);
+  ADHOC.filter(isOpen).forEach(t=>t.who.forEach(k=>{if(!ks.includes(k))ks.push(k)}));
+  return ks;
+}
+function personHead(k,wk,dl,ad){
+  const s=wkSum(dl,wk), late=ad.filter(isLate).length;
+  return `<a class="pghead"${PEOPLE[k]?` href="#${k}"`:""}><span class="av">${PEOPLE[k]?PEOPLE[k].i:esc(nm(k)).slice(0,2).toUpperCase()}</span><div><b>${esc(nm(k))}</b><small>${esc(PEOPLE[k]?PEOPLE[k].role:k==="hao"?"Leader Marketing":"")}</small></div>
+    <div class="nums">${s.t?`<span><strong>${s.d}/${s.t}</strong>bài tuần</span>`:""}<span><strong>${ad.length}</strong>phát sinh</span>${late?`<span class="bad"><strong>${late}</strong>trễ hạn</span>`:""}</div></a>`;
+}
+function vWork(){
+  const wks=WEEKS(), wk=dWk&&wks.includes(dWk)?dWk:CUR_WK, DW=dailyFor(wk), ws=wkSum(DW,wk);
+  const open=ADHOC.filter(isOpen), slow=DW.filter(d=>stat(d,wk).behind).length;
+  const keys=workKeys().filter(k=>wWho==="all"||k===wWho);
+  const blocks=keys.map(k=>{
+    const ad=wFilter==="daily"?[]:sortAdhoc(open.filter(t=>t.who.includes(k)));
+    const dl=wFilter==="ps"?[]:DW.filter(d=>d.who===k);
+    if(!ad.length&&!dl.length)return "";
+    return `<div class="pgroup">${personHead(k,wk,DW.filter(d=>d.who===k),open.filter(t=>t.who.includes(k)))}${workTable(ad,dl,wk)}</div>`}).join("");
+  const closed=sortAdhoc(ADHOC.filter(t=>!isOpen(t)&&(wWho==="all"||t.who.includes(wWho))));
+  const recent=LOG.filter(l=>wkKey(monday(l.d))===wk&&(wWho==="all"||l.who===wWho)).sort((a,b)=>b.d-a.d||b.row-a.row);
+  const chips=(attr,cur,list)=>list.map(([v,l])=>`<button type="button" class="chip${attr==="ww"?" sm":""}" data-${attr}="${v}" aria-pressed="${cur===v}">${esc(l)}</button>`).join("");
+  return band(" / Công việc","Khối Marketing","Công việc","Mỗi người một khối: việc phát sinh (có hạn) ở trên, việc daily (chỉ tiêu theo tuần) ở dưới. Đăng bài thì ghi Nhật ký đăng bài; dựng video thì ghi tab Kho video; web tự đếm.",
+      [[`${ws.d}/${ws.t}`,`bài daily tuần ${wkRange(wk)}`],[open.length,"task phát sinh đang làm"],[open.filter(isLate).length,"trễ hạn"],[slow,"việc daily chậm"]])
+  +`<div class="filters" role="group" aria-label="Lọc loại việc">${chips("wf",wFilter,[["all","Tất cả"],["daily","Daily"],["ps","Phát sinh"]])}</div>
+    <div class="filters" role="group" aria-label="Lọc người">${chips("ww",wWho,[["all","Mọi người"],...workKeys().map(k=>[k,nm(k)])])}</div>
+    ${wks.length>1&&wFilter!=="ps"?`<div class="filters" role="group" aria-label="Chọn tuần">${wks.slice(-6).map(w=>`<button type="button" class="chip sm" data-dwk="${w}" aria-pressed="${w===wk}">Tuần ${w.slice(0,5)}</button>`).join("")}</div>`:""}
+    ${blocks||`<p class="empty">Không có việc nào.</p>`}
+    ${wFilter!=="daily"&&closed.length?`<div class="blockhead"><h2>Phát sinh đã xong · hủy</h2><span class="wklab">${closed.length} task · Done tự ẩn sau 7 ngày</span></div>${adhocTable(closed)}`:""}
+    ${wFilter!=="ps"?`<div class="blockhead"><h2>Nhật ký đăng bài · tuần ${wkRange(wk)}</h2></div>${logList(recent)}`:""}`;
+}
+
 /* ===== TRANG TỪNG NGƯỜI ===== */
 function vPerson(k){
   const P=PEOPLE[k], dl=dailyOf(k), ad=sortAdhoc(adhocOf(k)), pl=PLANS.filter(p=>norm(p.owner).includes(norm(P.n))), s=wkSum(dl);
-  return band(` / ${esc(P.n)}`,"Công việc của","<span class=\"who1\">"+esc(P.n)+"</span>",esc(P.role),
-      [[s.t?`${s.d}/${s.t}`:"–","bài tuần này"],[ad.filter(isOpen).length,"task phát sinh đang làm"],[ad.filter(isLate).length,"task trễ hạn"]])
-  +`<div class="blockhead"><h2><span class="num">1</span>Task daily</h2><a href="#task-daily">Tất cả task daily →</a></div>${dailyTable(dl,CUR_WK,false)}
-    <div class="blockhead"><h2><span class="num">2</span>Task phát sinh</h2><a href="#task-phat-sinh">Tất cả task phát sinh →</a></div>${adhocTable(ad,false)}
-    ${pl.length?`<div class="blockhead"><h2><span class="num">3</span>Kế hoạch phụ trách</h2></div><div class="plans">${pl.map(planCard).join("")}</div>`:""}`;
+  const closed=ad.filter(t=>!isOpen(t));
+  return band(` / <a href="#cong-viec">Công việc</a> / ${esc(P.n)}`,"Công việc của","<span class=\"who1\">"+esc(P.n)+"</span>",esc(P.role),
+      [[s.t?`${s.d}/${s.t}`:"–","bài daily tuần này"],[ad.filter(isOpen).length,"task phát sinh đang làm"],[ad.filter(isLate).length,"task trễ hạn"]])
+  +`<div class="blockhead"><h2>Việc tuần ${wkRange(CUR_WK)}</h2><a href="#cong-viec">Cả team →</a></div>${workTable(ad.filter(isOpen),dl)}
+    ${closed.length?`<div class="blockhead"><h2>Phát sinh đã xong · hủy</h2></div>${adhocTable(closed,false)}`:""}
+    ${pl.length?`<div class="blockhead"><h2>Kế hoạch phụ trách</h2></div><div class="plans">${pl.map(planCard).join("")}</div>`:""}`;
 }
 
 /* ===== DOANH SỐ CHẠY LẺ (đọc qua cầu nối Apps Script, có mật khẩu) ===== */
@@ -778,7 +853,7 @@ const BK_BUDGET=30000000; /* ngân sách cast mỗi tháng (chưa gồm mẫu) *
 const BK_TIERS=["Freecast","Mini cast","Mid cast"], BK_PRODS=["Gội nâu","Serum","Tẩy TBC"];
 const BK_SAMPLE={"Gội nâu":280000,"Serum":209500,"Tẩy TBC":159500}; /* 50% giá ra mắt: 560.000 · 419.000 · 319.000 */
 const BK_COMMON=["Hình ảnh sang, sạch, đủ sáng; bối cảnh gọn gàng, hợp mood Ninemila.","Quay chuyển cảnh, ghép nhiều cảnh, có cảnh khoe tóc đẹp (hất tóc, vuốt tóc, cận chân tóc, tóc bóng mượt).","Không quay one-shot (một cảnh liền). Chỉ ngoại lệ khi KOC có GMV lịch sử rất cao và Hào duyệt riêng.","Gắn giỏ đúng sản phẩm của shop Ninemilavn trên Tiktok Shop.","Gửi mã quảng cáo cho shop để chạy quảng cáo video."];
-const BK_RULES=["Mọi thao tác chỉ làm trên file Booking KOC (nút Mở file ở đầu trang). Mỗi KOC 1 dòng.","Trước khi mời, tìm ID kênh trong file. ID ghi chữ thường, không @. ID bị trùng sẽ tô đỏ; người ghi trước giữ KOC, người sau xóa dòng của mình.","Cập nhật cột Trạng thái ngay khi có thay đổi: Đã liên hệ → Đang thương lượng → Chốt - chờ Hào gửi lời mời → Đã gửi mẫu → Đã đăng (hoặc Từ chối / Bùng).","Chỉ tính KOC có video Hào chấm \"Đạt\". Video tính vào tháng của Ngày đăng.","Tháng không trọn (bắt đầu hoặc kết thúc giữa tháng) thì chỉ tiêu tự chia theo số ngày.","Cát-xê và mẫu tính vào tháng của Ngày gửi mẫu. Mẫu tính 50% giá ra mắt: gội nâu 280.000 ₫ · serum 209.500 ₫ · tẩy TBC 159.500 ₫, ngoài cát-xê.","Mid cast phải được Hào duyệt trước khi chốt cát-xê.","Cập nhật cột GMV của từng video mỗi thứ Hai, lấy từ Trung tâm Affiliate Tiktok Shop."];
+const BK_RULES=["Mọi thao tác chỉ làm trên file Booking KOC (nút Mở file ở đầu trang). Mỗi KOC 1 dòng.","Trước khi mời, tìm ID kênh trong file. ID ghi chữ thường, không @. ID bị trùng sẽ tô đỏ; người ghi trước giữ KOC, người sau xóa dòng của mình.","Cập nhật cột Trạng thái ngay khi có thay đổi: Đã liên hệ → Đang thương lượng → Chốt - chờ gửi mẫu → Đã gửi mẫu → Đã đăng (hoặc Từ chối / Bùng).","Tạm thời: KOC chuyển sang Chốt - chờ gửi mẫu là tính đạt chỉ tiêu. Video Hào chấm \"Không đạt\" sẽ bị trừ ra. Tính vào tháng của Ngày đăng; chưa đăng thì Ngày gửi mẫu; chưa gửi thì Ngày ghi tên.","Tháng không trọn (bắt đầu hoặc kết thúc giữa tháng) thì chỉ tiêu tự chia theo số ngày.","Cát-xê và mẫu tính vào tháng của Ngày gửi mẫu. Mẫu tính 50% giá ra mắt: gội nâu 280.000 ₫ · serum 209.500 ₫ · tẩy TBC 159.500 ₫, ngoài cát-xê.","Mid cast phải được Hào duyệt trước khi chốt cát-xê.","Cập nhật cột GMV của từng video mỗi thứ Hai, lấy từ Trung tâm Affiliate Tiktok Shop."];
 const BK_TIER_INFO={
   "Freecast":{cost:"0 ₫ cast · chỉ gửi mẫu + hoa hồng 8%",kenh:["Kênh làm đẹp, chăm tóc hoặc lifestyle nữ.","Đã có video gắn giỏ bán hàng gần đây.","Video gần đây đạt chuẩn hình ảnh chung bên trên."],cam:["1 video, đăng trong 7 ngày sau khi nhận mẫu.","Không đăng đúng hạn: ghi Bùng, không mời lại."]},
   "Mini cast":{cost:"Cát-xê tối đa 500.000 ₫/KOC + mẫu",kenh:["Video gần đây có quay chuyển cảnh, ghép cảnh, hình ảnh đẹp đều tay.","Lượt xem ổn định, không lên xuống thất thường.","Kênh làm đẹp, chăm tóc hoặc lifestyle nữ."],cam:["Tối thiểu 1 video, đăng trong 7 ngày sau khi nhận mẫu.","Gửi bản nháp cho người phụ trách xem trước khi đăng."]},
@@ -787,6 +862,10 @@ const BK_TIER_INFO={
 const bkId=s=>String(s||"").trim().toLowerCase().replace(/^https?:\/\/(www\.)?tiktok\.com\//,"").replace(/^@/,"").replace(/[/?].*$/,"").trim();
 const bkSt=s=>{s=norm(s);return /^đã đăng/.test(s)?"posted":/^đã gửi/.test(s)?"sent":/^chốt/.test(s)?"closed":/^đang/.test(s)?"nego":/^đã liên/.test(s)?"contact":/^từ chối/.test(s)?"no":/^bùng/.test(s)?"ghost":s?"contact":""};
 const bkOk=x=>/^đạt/i.test(x.ok);
+/* Từ 28/12/2026 (tạm thời): KOC chuyển sang "Chốt - chờ gửi mẫu" là tính đạt; Hào chấm "Không đạt" thì bỏ ra.
+   Tính vào tháng của Ngày đăng, chưa đăng thì Ngày gửi mẫu, chưa gửi thì Ngày ghi tên. */
+const bkCount=x=>["closed","sent","posted"].includes(x.st)&&!(x.ok&&!bkOk(x));
+const bkDate=x=>x.posted||x.sent||x.add;
 const bkKey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
 const bkLabel=k=>"Tháng "+(+k.slice(5))+"/"+k.slice(0,4);
 function bkTarget(row,mk){
@@ -807,13 +886,13 @@ function bkTargets(who,mk){
 }
 function bkMonths(){
   const s=new Set([bkKey(TODAY)]);BKPI.forEach(r=>{if(r.from&&r.from<=TODAY){const d=new Date(r.from.getFullYear(),r.from.getMonth(),1);while(d<=TODAY){s.add(bkKey(d));d.setMonth(d.getMonth()+1)}}});
-  BOOK.forEach(x=>x.posted&&s.add(bkKey(x.posted)));return [...s].sort();
+  BOOK.forEach(x=>bkCount(x)&&bkDate(x)&&s.add(bkKey(bkDate(x))));return [...s].sort();
 }
 function vBooking(){
   const months=bkMonths(), mk=bkMonth&&months.includes(bkMonth)?bkMonth:bkKey(TODAY), cur=mk===bkKey(TODAY);
   const inM=d=>d&&bkKey(d)===mk;
   const who=[...new Set([...BKPI.map(r=>r.who),...BOOK.map(x=>x.who).filter(Boolean)])];
-  const done=BOOK.filter(x=>x.st==="posted"&&bkOk(x)&&inM(x.posted));
+  const done=BOOK.filter(x=>bkCount(x)&&inM(bkDate(x)));
   const late=BOOK.filter(x=>(x.st==="sent"||x.st==="closed")&&x.due&&x.due<TODAY&&!x.posted);
   const waiting=BOOK.filter(x=>x.st==="posted"&&!x.ok);
   const idc={};BOOK.forEach(x=>{if(x.id)idc[x.id]=(idc[x.id]||[]).concat(x)});const dups=Object.entries(idc).filter(([,a])=>a.length>1);
@@ -824,18 +903,18 @@ function vBooking(){
   const gmv=BOOK.filter(x=>inM(x.posted)).reduce((a,x)=>a+(x.gmv||0),0);
   const person=k=>{const t=bkTargets(k,mk),D=done.filter(x=>x.who===k),c=f=>D.filter(f).length,mine=BOOK.filter(x=>x.who===k);
     const row=(lab,d,tg)=>`<div class="bkr"><span>${esc(lab)}</span>${pbar(d,tg)}<b>${d}/${tg}</b></div>`;
-    const pp=[["contact","đang liên hệ"],["nego","thương lượng"],["closed","chốt, chờ Hào gửi lời mời"],["sent","đã gửi mẫu"]].map(([s,l])=>`<span><b>${mine.filter(x=>x.st===s).length}</b> ${l}</span>`).join("");
+    const pp=[["contact","đang liên hệ"],["nego","thương lượng"],["closed","chốt, chờ gửi mẫu"],["sent","đã gửi mẫu"]].map(([s,l])=>`<span><b>${mine.filter(x=>x.st===s).length}</b> ${l}</span>`).join("");
     const lt=late.filter(x=>x.who===k).length, wt=waiting.filter(x=>x.who===k).length;
     return `<article class="bkp"><a class="pghead" href="#${k}"><span class="av">${PEOPLE[k]?PEOPLE[k].i:esc(nm(k)).slice(0,2)}</span><div><b>${esc(nm(k))}</b><small>${esc(PEOPLE[k]?PEOPLE[k].role:"")}</small></div></a>
-      <div class="bkbig${t.total&&D.length>=t.total?" ok":""}"><strong>${D.length}/${t.total}</strong><span>video đạt chuẩn · ${esc(bkLabel(mk))}</span></div>${pbar(D.length,t.total)}
+      <div class="bkbig${t.total&&D.length>=t.total?" ok":""}"><strong>${D.length}/${t.total}</strong><span>KOC đạt · ${esc(bkLabel(mk))}</span></div>${pbar(D.length,t.total)}
       <div class="bkrows"><span class="cap">Theo hạng</span>${BK_TIERS.map(h=>row(h,c(x=>x.tier===h),t[h])).join("")}<span class="cap">Theo sản phẩm</span>${BK_PRODS.map(p=>row(p,c(x=>x.prod===p),t[p])).join("")}</div>
       <div class="bkpipe">${pp}${lt?`<span class="bad"><b>${lt}</b> quá hạn đăng</span>`:""}${wt?`<span><b>${wt}</b> chờ Hào chấm</span>`:""}</div></article>`};
   const attn=[...late.map(x=>({b:`@${x.id||x.name} · quá hạn đăng ${-daysTo(x.due)} ngày`,s:`${nm(x.who)} · ${x.tier||"?"} · ${x.prod||"?"} · hạn ${fmtD(x.due)}`,c:"a-late"})),
     ...dups.map(([id,a])=>({b:`@${id} bị ghi trùng ${a.length} lần`,s:"Người ghi: "+a.map(x=>nm(x.who)+(x.add?" ("+fmtD(x.add)+")":"")).join(", ")+". Người ghi trước giữ KOC.",c:"a-late"})),
     ...waiting.map(x=>({b:`@${x.id||x.name} đã đăng, chờ Hào chấm đạt chuẩn`,s:`${nm(x.who)} · ${x.tier||"?"} · ${x.prod||"?"}${x.posted?" · đăng "+fmtD(x.posted):""}`,c:"a-soon",l:x.link}))];
   const su=(window.CONFIG||{}).sheetUrl||"", sheet=su?su.replace(/\/edit.*$/,"/edit#gid=1108"):"";
-  return band(" / Booking KOC","Ninemila · Tiktok Shop","Booking KOC","Mỗi người tự làm trọn từ tìm KOC, mời, gửi mẫu đến khi video lên. Chỉ tiêu tính theo số KOC đăng video đạt chuẩn trong tháng.",
-      [[`${done.length}/${T}`,"video đạt chuẩn "+(cur?"tháng này":bkLabel(mk).toLowerCase())],[open.length,"KOC đang xử lý"],[late.length,"quá hạn đăng"]])
+  return band(" / Booking KOC","Ninemila · Tiktok Shop","Booking KOC","Mỗi người tự làm trọn từ tìm KOC, mời, gửi mẫu đến khi video lên. Tạm thời: KOC chuyển sang Chốt - chờ gửi mẫu là tính đạt chỉ tiêu.",
+      [[`${done.length}/${T}`,"KOC đạt "+(cur?"tháng này":bkLabel(mk).toLowerCase())],[open.length,"KOC đang xử lý"],[late.length,"quá hạn đăng"]])
    +(sheet?`<a class="bkcta" href="${esc(sheet)}" target="_blank" rel="noopener"><div><span class="kicker">File làm việc</span><b>Booking KOC · Google Sheets</b><small>Mọi thao tác chỉ làm trên file này: ghi tên KOC, cập nhật trạng thái, dán link video. Web tự đọc và tính.</small></div><span class="go">Mở file ↗</span></a>`:"")
    +`<a class="bkcta" href="huong-dan-booking-koc/" target="_blank" rel="noopener"><div><span class="kicker">File hướng dẫn</span><b>Hướng dẫn booking KOC · 14 trang</b><small>Quy trình 7 bước, cách tìm và kiểm tra KOC trên hệ thống, kịch bản nhắn tin mẫu, việc cần làm sau khi chốt.</small></div><span class="go">Xem slide ↗</span></a>`
    +(months.length>1?`<div class="filters" role="group" aria-label="Chọn tháng">${months.slice(-6).map(m=>`<button type="button" class="chip" data-bkm="${m}" aria-pressed="${m===mk}">${bkLabel(m)}</button>`).join("")}</div>`:"")
@@ -846,7 +925,7 @@ function vBooking(){
      const mrow=(lab,d,tg)=>`<div class="bkm"><div><span>${esc(lab)}</span><b>${vnd(d)}</b><small>tối đa ${vnd(tg)}</small></div>${pbar(d,tg)}</div>`;
      return `<div class="blockhead"><h2><span class="num">1</span>Chỉ tiêu cả team · ${esc(bkLabel(mk))}</h2><span class="wklab">${cur&&T<50?"Tháng không trọn: chỉ tiêu chia theo số ngày":"50 KOC/tháng"}</span></div>
      <div class="bkteam">
-       <div class="bkt"><span class="cap">Tổng KOC đăng video đạt chuẩn</span><div class="bkbig${T&&done.length>=T?" ok":""}"><strong>${done.length}/${T}</strong><span>KOC</span></div>${pbar(done.length,T)}<small class="sub">GMV từ video trong tháng: <b>${vnd(gmv)}</b></small></div>
+       <div class="bkt"><span class="cap">Tổng KOC đạt (từ Chốt - chờ gửi mẫu)</span><div class="bkbig${T&&done.length>=T?" ok":""}"><strong>${done.length}/${T}</strong><span>KOC</span></div>${pbar(done.length,T)}<small class="sub">GMV từ video trong tháng: <b>${vnd(gmv)}</b></small></div>
        <div class="bkt"><span class="cap">Theo hạng</span><div class="bkrows">${BK_TIERS.map(h=>row(h,done.filter(x=>x.tier===h).length,TT[h])).join("")}</div></div>
        <div class="bkt"><span class="cap">Theo sản phẩm</span><div class="bkrows">${BK_PRODS.map(p=>row(p,done.filter(x=>x.prod===p).length,TT[p])).join("")}</div><small class="sub">Tỉ lệ 40% gội nâu · 30% serum · 30% tẩy TBC</small></div>
        <div class="bkt"><span class="cap">Ngân sách tối đa</span>${mrow("Cát-xê",cast,BK_BUDGET)}${mrow(`Mẫu (${samples.length} mẫu đã gửi)`,sampleCost,sBud)}<small class="sub">Tổng tối đa <b>${vnd(BK_BUDGET+sBud)}</b></small></div>
@@ -864,17 +943,16 @@ function vBooking(){
 }
 
 /* ===== ROUTER ===== */
-const NAV={"ke-hoach":"ke-hoach","bao-cao":"bao-cao","task-phat-sinh":"task-phat-sinh","task-daily":"task-daily","booking-koc":"booking-koc","doanh-so":"doanh-so","bao-cao-san":"bao-cao-tiktok","bao-cao-tiktok":"bao-cao-tiktok"};
+const NAV={"ke-hoach":"ke-hoach","bao-cao":"bao-cao","cong-viec":"cong-viec","task-phat-sinh":"cong-viec","task-daily":"cong-viec","booking-koc":"booking-koc","doanh-so":"doanh-so","bao-cao-san":"bao-cao-tiktok","bao-cao-tiktok":"bao-cao-tiktok"};
 function route(){
   let h=(location.hash||"#trang-chu").slice(1); const q=$("#q").value.trim();
-  if(h==="phan-cong"||h==="nhan-su")h="task-phat-sinh";
+  if(h==="phan-cong"||h==="nhan-su"||h==="task-phat-sinh"||h==="task-daily")h="cong-viec";
   let html, nav=NAV[h]||"trang-chu";
   if(q){html=vSearch(q);nav=""}
   else if(PEOPLE[h]){html=vPerson(h);nav=""}
   else if(h==="ke-hoach")html=vPlans();
   else if(h==="bao-cao")html=vReport();
-  else if(h==="task-phat-sinh")html=vAdhoc();
-  else if(h==="task-daily")html=vDaily();
+  else if(h==="cong-viec")html=vWork();
   else if(h==="booking-koc")html=vBooking();
   else if(h==="doanh-so")html=vSales();
   else if(h==="bao-cao-san"||h==="bao-cao-tiktok")html=vTiktok();
@@ -889,6 +967,7 @@ let qt;$("#q").addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(rout
 document.addEventListener("click",e=>{const g=(a)=>e.target.closest("[data-"+a+"]");let b;
   if(b=g("wk")){rWk=b.dataset.wk;route()}else if(b=g("dwk")){dWk=b.dataset.dwk;route()}
   else if(b=g("af")){aFilter=b.dataset.af;route()}else if(b=g("aw")){aWho=b.dataset.aw;route()}
+  else if(b=g("wf")){wFilter=b.dataset.wf;route()}else if(b=g("ww")){wWho=b.dataset.ww;route()}
   else if(b=g("bf")){bFilter=b.dataset.bf;route()}else if(b=g("bkm")){bkMonth=b.dataset.bkm;route()}});
 route();
 
@@ -906,7 +985,7 @@ async function loadAll(){
     const people={},byName={};
     ns.forEach(r=>{const k=col(r,"Mã"),n=col(r,"Tên hiển thị")||k;if(!k)return;NAMES[k]=n;byName[n.toLowerCase()]=k;byName[k.toLowerCase()]=k;
       if(!/không hiện/i.test(col(r,"Ghi chú")))people[k]={n,i:n.split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase(),role:col(r,"Vai trò")}});
-    const one=n=>{n=n.replace(/\(.*?\)/g,"").trim().toLowerCase();if(byName[n])return byName[n];const b=Object.keys(byName).find(b=>n.startsWith(b));return b?byName[b]:n};
+    const one=raw=>{raw=raw.replace(/\(.*?\)/g,"").trim();const n=raw.toLowerCase();if(byName[n])return byName[n];const b=Object.keys(byName).find(b=>n.startsWith(b));return b?byName[b]:raw};
     const who=t=>String(t||"").split(/[,;]/).map(x=>x.trim()).filter(Boolean).map(one);
     PLANS=kh.filter(r=>col(r,"Tên kế hoạch")&&!/^không$/i.test(col(r,"Hiển thị"))).map(r=>({id:col(r,"Mã"),name:col(r,"Tên kế hoạch"),brand:col(r,"Brand"),owner:col(r,"Phụ trách"),style:/ninemila/i.test(col(r,"Giao diện"))?"ninemila":"kigo",phase:col(r,"Thời gian"),goal:col(r,"Mục tiêu"),plan:links(col(r,"Link plan"))[0]||"",report:links(col(r,"Link báo cáo"))[0]||"",page:links(col(r,"Link trang riêng"))[0]||"",status:col(r,"Tình trạng"),cal:sheetId(col(r,"Nguồn lịch")),poster:col(r,"Người đăng bài")}));
     const cal={};
@@ -916,9 +995,11 @@ async function loadAll(){
     ADHOC=ADHOC_ALL.filter(t=>!(t.state==="done"&&t.doneAt&&TODAY-t.doneAt>7*DAY));
     DAILY=td.filter(r=>col(r,"Kênh")&&col(r,"Người làm")).map(r=>{const k=who(col(r,"Người làm"))[0],src=col(r,"Nguồn số liệu");
       const cp=/lịch/i.test(src)?(Object.keys(cal).find(id=>cal[id].who===k)||Object.keys(cal)[0]):null;
-      return {id:col(r,"Mã"),ch:col(r,"Kênh"),t:col(r,"Việc"),brand:col(r,"Brand"),who:k,target:+String(col(r,"Chỉ tiêu")).replace(",",".")||0,per:/ngày/i.test(col(r,"Theo"))?"ngày":"tuần",cal:cp,manual:/hào tích/i.test(src),reup:/re-?up/i.test(col(r,"Kênh")+" "+col(r,"Việc")),ok:/^(true|có|x|đủ)$/i.test(col(r,"Hào tích")),note:col(r,"Ghi chú"),pnote:col(r,"Ghi chú tiến độ"),from:dd(col(r,"Áp dụng từ")),to:dd(col(r,"Đến hết"))}});
+      return {id:col(r,"Mã"),ch:col(r,"Kênh"),t:col(r,"Việc"),brand:col(r,"Brand"),who:k,target:+String(col(r,"Chỉ tiêu")).replace(",",".")||0,per:/ngày/i.test(col(r,"Theo"))?"ngày":"tuần",cal:cp,manual:/hào tích/i.test(src),kho:/kho video/i.test(src),perRow:/mỗi dòng/i.test(src),reup:/re-?up/i.test(col(r,"Kênh")+" "+col(r,"Việc")),ok:/^(true|có|x|đủ)$/i.test(col(r,"Hào tích")),note:col(r,"Ghi chú"),pnote:col(r,"Ghi chú tiến độ"),from:dd(col(r,"Áp dụng từ")),to:dd(col(r,"Đến hết"))}});
     DAILY_ALL=DAILY; DAILY=dailyFor(CUR_WK);
     LOG=nk.map(r=>({d:dd(col(r,"Ngày")),who:one(col(r,"Người đăng")),ch:col(r,"Kênh"),links:links(col(r,"Link bài")),n:col(r,"Ghi chú"),row:r._row})).filter(l=>l.d&&l.who);
+    try{KHOV=(await tab(id,"Kho video",["Ngày dựng","Người dựng"])).map(r=>({d:dd(col(r,"Ngày dựng")),who:one(col(r,"Người dựng")),type:col(r,"Loại video"),prod:col(r,"Sản phẩm"),name:col(r,"Tên"),links:links(col(r,"Link video")),posted:col(r,"Đã đăng kênh"),n:col(r,"Ghi chú"),row:r._row})).filter(v=>v.d&&v.who)}catch(e){KHOV=[]}
+    try{KHOB=(await tab(id,"Kho bài sỉ",["STT","Người làm"])).filter(r=>col(r,"Người làm")).map(r=>({who:one(col(r,"Người làm")),prod:col(r,"Sản phẩm"),idea:col(r,"Ý tưởng"),ok:col(r,"Hào duyệt"),img:links(col(r,"Link ảnh")),done:dd(col(r,"Ngày xong"))}))}catch(e){KHOB=[]}
     try{BOD=(await tab(id,"Cần BOD duyệt",["Nội dung","Trạng thái"])).filter(r=>col(r,"Nội dung")).map(r=>({id:col(r,"Mã"),t:col(r,"Nội dung"),by:col(r,"Người đề xuất"),task:col(r,"Task liên quan"),cost:String(col(r,"Chi phí dự kiến")).trim(),kpi:col(r,"Chỉ số mục tiêu").split(/\n/).map(x=>x.trim()).filter(Boolean).map(x=>x.split(/\s*·\s*/)),lines:col(r,"Chi tiết chi phí").split(/\n/).map(x=>x.trim()).filter(Boolean).map(x=>x.split(/\s*·\s*/)),link:links(col(r,"Link chi tiết"))[0]||"",due:dd(col(r,"Hạn duyệt")),st:col(r,"Trạng thái")||"Chờ duyệt",note:col(r,"Ghi chú BOD")}))}catch(e){BOD=[]}
     try{SHOP=(await tab(id,"Báo cáo sàn",["Ngày báo cáo","GMV"])).map(r=>({d:dd(col(r,"Ngày báo cáo")),san:col(r,"Sàn"),shop:col(r,"Shop"),ky:col(r,"Kỳ số liệu"),upd:col(r,"Sàn cập nhật"),gmv:+String(col(r,"GMV")).replace(/[^0-9]/g,"")||0,kh:col(r,"Khách hàng"),don:col(r,"Đơn hàng SKU"),visit:col(r,"Khách truy cập"),grow:col(r,"Tăng trưởng"),ship:col(r,"Đơn cần vận chuyển"),ret:col(r,"Đơn trả hàng"),rej:col(r,"Sản phẩm bị từ chối"),bad:col(r,"Đánh giá tiêu cực"),n:col(r,"Ghi chú"),aff:{ky:col(r,"Liên kết · kỳ"),gmv:col(r,"Liên kết · GMV"),ref:col(r,"Liên kết · Hoàn"),qty:col(r,"Liên kết · Số món"),com:col(r,"Liên kết · Hoa hồng"),avg:col(r,"Liên kết · SP")}})).filter(x=>x.d)}catch(e){SHOP=[]}
     try{const nv=v=>{v=String(v||"").trim();if(!v)return null;const x=+v.replace(/\./g,"").replace(",",".");return isNaN(x)?null:x};
