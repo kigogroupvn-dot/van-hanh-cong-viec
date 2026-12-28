@@ -853,7 +853,8 @@ const BK_BUDGET=30000000; /* ngân sách cast mỗi tháng (chưa gồm mẫu) *
 const BK_TIERS=["Freecast","Mini cast","Mid cast"], BK_PRODS=["Gội nâu","Serum","Tẩy TBC"];
 const BK_SAMPLE={"Gội nâu":280000,"Serum":209500,"Tẩy TBC":159500}; /* 50% giá ra mắt: 560.000 · 419.000 · 319.000 */
 const BK_COMMON=["Hình ảnh sang, sạch, đủ sáng; bối cảnh gọn gàng, hợp mood Ninemila.","Quay chuyển cảnh, ghép nhiều cảnh, có cảnh khoe tóc đẹp (hất tóc, vuốt tóc, cận chân tóc, tóc bóng mượt).","Không quay one-shot (một cảnh liền). Chỉ ngoại lệ khi KOC có GMV lịch sử rất cao và Hào duyệt riêng.","Gắn giỏ đúng sản phẩm của shop Ninemilavn trên Tiktok Shop.","Gửi mã quảng cáo cho shop để chạy quảng cáo video."];
-const BK_RULES=["Mọi thao tác chỉ làm trên file Booking KOC (nút Mở file ở đầu trang). Mỗi KOC 1 dòng.","Trước khi mời, tìm ID kênh trong file. ID ghi chữ thường, không @. ID bị trùng sẽ tô đỏ; người ghi trước giữ KOC, người sau xóa dòng của mình.","Cập nhật cột Trạng thái ngay khi có thay đổi: Đã liên hệ → Đang thương lượng → Chốt - chờ gửi mẫu → Đã gửi mẫu → Đã đăng (hoặc Từ chối / Bùng).","Tạm thời: KOC chuyển sang Chốt - chờ gửi mẫu là tính đạt chỉ tiêu. Video Hào chấm \"Không đạt\" sẽ bị trừ ra. Tính vào tháng của Ngày đăng; chưa đăng thì Ngày gửi mẫu; chưa gửi thì Ngày ghi tên.","Tháng không trọn (bắt đầu hoặc kết thúc giữa tháng) thì chỉ tiêu tự chia theo số ngày.","Cát-xê và mẫu tính vào tháng của Ngày gửi mẫu. Mẫu tính 50% giá ra mắt: gội nâu 280.000 ₫ · serum 209.500 ₫ · tẩy TBC 159.500 ₫, ngoài cát-xê.","Mid cast phải được Hào duyệt trước khi chốt cát-xê.","Cập nhật cột GMV của từng video mỗi thứ Hai, lấy từ Trung tâm Affiliate Tiktok Shop."];
+const BK_RULES=["Mọi thao tác chỉ làm trên file Booking KOC (nút Mở file ở đầu trang). Mỗi KOC 1 dòng.","Trước khi mời, tìm ID kênh trong file. ID ghi chữ thường, không @. ID bị trùng sẽ tô đỏ; người ghi trước giữ KOC, người sau xóa dòng của mình.","Từ 01/2027 chỉ booking freecast: gửi mẫu full size + hoa hồng 8%, không trả cát-xê. Chỉ tiêu tính tổng số KOC, không chia hạng, không chia sản phẩm.","Cập nhật cột Trạng thái ngay khi có thay đổi: Đã liên hệ → Đang thương lượng → Chốt - chờ gửi mẫu → Đã gửi mẫu → Đã đăng (hoặc Từ chối / Bùng).","KOC chuyển sang Chốt - chờ gửi mẫu là tính đạt chỉ tiêu. Video Hào chấm \"Không đạt\" sẽ bị trừ ra. Tính vào tháng của Ngày đăng; chưa đăng thì Ngày gửi mẫu; chưa gửi thì Ngày ghi tên.","Tháng không trọn (bắt đầu hoặc kết thúc giữa tháng) thì chỉ tiêu tự chia theo số ngày.","Mẫu tính vào tháng của Ngày gửi mẫu, theo 50% giá ra mắt: gội nâu 280.000 ₫ · serum 209.500 ₫ · tẩy TBC 159.500 ₫.","Cập nhật cột GMV của từng video mỗi thứ Hai, lấy từ Trung tâm Affiliate Tiktok Shop."];
+const BK_FREE={kenh:["Lượt xem trung bình mỗi video từ 500 trở lên.","GMV 30 ngày từ video (không tính LIVE) từ 2.000.000 ₫ trở lên.","Hình ảnh sang, sạch, đẹp đều tay; có quay chuyển cảnh, ghép cảnh.","Kênh làm đẹp, chăm tóc hoặc lifestyle nữ; hạng mục làm đẹp chiếm phần lớn."],cam:["1 video, đăng trong 7 ngày sau khi nhận mẫu.","Gắn giỏ đúng sản phẩm shop Ninemilavn, gửi mã quảng cáo.","Không đăng đúng hạn: ghi Bùng, không mời lại."]};
 const BK_TIER_INFO={
   "Freecast":{cost:"0 ₫ cast · chỉ gửi mẫu + hoa hồng 8%",kenh:["Kênh làm đẹp, chăm tóc hoặc lifestyle nữ.","Đã có video gắn giỏ bán hàng gần đây.","Video gần đây đạt chuẩn hình ảnh chung bên trên."],cam:["1 video, đăng trong 7 ngày sau khi nhận mẫu.","Không đăng đúng hạn: ghi Bùng, không mời lại."]},
   "Mini cast":{cost:"Cát-xê tối đa 500.000 ₫/KOC + mẫu",kenh:["Video gần đây có quay chuyển cảnh, ghép cảnh, hình ảnh đẹp đều tay.","Lượt xem ổn định, không lên xuống thất thường.","Kênh làm đẹp, chăm tóc hoặc lifestyle nữ."],cam:["Tối thiểu 1 video, đăng trong 7 ngày sau khi nhận mẫu.","Gửi bản nháp cho người phụ trách xem trước khi đăng."]},
@@ -898,7 +899,6 @@ function vBooking(){
   const idc={};BOOK.forEach(x=>{if(x.id)idc[x.id]=(idc[x.id]||[]).concat(x)});const dups=Object.entries(idc).filter(([,a])=>a.length>1);
   const open=BOOK.filter(x=>["contact","nego","closed","sent"].includes(x.st));
   const T=who.reduce((a,k)=>a+bkTargets(k,mk).total,0);
-  const cast=BOOK.filter(x=>inM(x.sent)||(!x.sent&&x.st==="closed"&&inM(x.add))).reduce((a,x)=>a+x.fee,0);
   const samples=BOOK.filter(x=>inM(x.sent)), sampleCost=samples.reduce((a,x)=>a+(BK_SAMPLE[x.prod]||0),0);
   const gmv=BOOK.filter(x=>inM(x.posted)).reduce((a,x)=>a+(x.gmv||0),0);
   const person=k=>{const t=bkTargets(k,mk),D=done.filter(x=>x.who===k),c=f=>D.filter(f).length,mine=BOOK.filter(x=>x.who===k);
@@ -907,29 +907,22 @@ function vBooking(){
     const lt=late.filter(x=>x.who===k).length, wt=waiting.filter(x=>x.who===k).length;
     return `<article class="bkp"><a class="pghead" href="#${k}"><span class="av">${PEOPLE[k]?PEOPLE[k].i:esc(nm(k)).slice(0,2)}</span><div><b>${esc(nm(k))}</b><small>${esc(PEOPLE[k]?PEOPLE[k].role:"")}</small></div></a>
       <div class="bkbig${t.total&&D.length>=t.total?" ok":""}"><strong>${D.length}/${t.total}</strong><span>KOC đạt · ${esc(bkLabel(mk))}</span></div>${pbar(D.length,t.total)}
-      <div class="bkrows"><span class="cap">Theo hạng</span>${BK_TIERS.map(h=>row(h,c(x=>x.tier===h),t[h])).join("")}<span class="cap">Theo sản phẩm</span>${BK_PRODS.map(p=>row(p,c(x=>x.prod===p),t[p])).join("")}</div>
       <div class="bkpipe">${pp}${lt?`<span class="bad"><b>${lt}</b> quá hạn đăng</span>`:""}${wt?`<span><b>${wt}</b> chờ Hào chấm</span>`:""}</div></article>`};
-  const attn=[...late.map(x=>({b:`@${x.id||x.name} · quá hạn đăng ${-daysTo(x.due)} ngày`,s:`${nm(x.who)} · ${x.tier||"?"} · ${x.prod||"?"} · hạn ${fmtD(x.due)}`,c:"a-late"})),
+  const attn=[...late.map(x=>({b:`@${x.id||x.name} · quá hạn đăng ${-daysTo(x.due)} ngày`,s:`${nm(x.who)}${x.prod?" · "+x.prod:""} · hạn ${fmtD(x.due)}`,c:"a-late"})),
     ...dups.map(([id,a])=>({b:`@${id} bị ghi trùng ${a.length} lần`,s:"Người ghi: "+a.map(x=>nm(x.who)+(x.add?" ("+fmtD(x.add)+")":"")).join(", ")+". Người ghi trước giữ KOC.",c:"a-late"})),
-    ...waiting.map(x=>({b:`@${x.id||x.name} đã đăng, chờ Hào chấm đạt chuẩn`,s:`${nm(x.who)} · ${x.tier||"?"} · ${x.prod||"?"}${x.posted?" · đăng "+fmtD(x.posted):""}`,c:"a-soon",l:x.link}))];
+    ...waiting.map(x=>({b:`@${x.id||x.name} đã đăng, chờ Hào chấm đạt chuẩn`,s:`${nm(x.who)}${x.prod?" · "+x.prod:""}${x.posted?" · đăng "+fmtD(x.posted):""}`,c:"a-soon",l:x.link}))];
   const su=(window.CONFIG||{}).sheetUrl||"", sheet=su?su.replace(/\/edit.*$/,"/edit#gid=1108"):"";
-  return band(" / Booking KOC","Ninemila · Tiktok Shop","Booking KOC","Mỗi người tự làm trọn từ tìm KOC, mời, gửi mẫu đến khi video lên. Tạm thời: KOC chuyển sang Chốt - chờ gửi mẫu là tính đạt chỉ tiêu.",
+  return band(" / Booking KOC","Ninemila · Tiktok Shop","Booking KOC","Từ 01/2027 chỉ booking freecast, chuẩn kênh cao hơn: từ 500 view TB, GMV video 30 ngày từ 2.000.000 ₫. KOC chuyển sang Chốt - chờ gửi mẫu là tính đạt.",
       [[`${done.length}/${T}`,"KOC đạt "+(cur?"tháng này":bkLabel(mk).toLowerCase())],[open.length,"KOC đang xử lý"],[late.length,"quá hạn đăng"]])
    +(sheet?`<a class="bkcta" href="${esc(sheet)}" target="_blank" rel="noopener"><div><span class="kicker">File làm việc</span><b>Booking KOC · Google Sheets</b><small>Mọi thao tác chỉ làm trên file này: ghi tên KOC, cập nhật trạng thái, dán link video. Web tự đọc và tính.</small></div><span class="go">Mở file ↗</span></a>`:"")
    +`<a class="bkcta" href="huong-dan-booking-koc/" target="_blank" rel="noopener"><div><span class="kicker">File hướng dẫn</span><b>Hướng dẫn booking KOC · 14 trang</b><small>Quy trình 7 bước, cách tìm và kiểm tra KOC trên hệ thống, kịch bản nhắn tin mẫu, việc cần làm sau khi chốt.</small></div><span class="go">Xem slide ↗</span></a>`
    +(months.length>1?`<div class="filters" role="group" aria-label="Chọn tháng">${months.slice(-6).map(m=>`<button type="button" class="chip" data-bkm="${m}" aria-pressed="${m===mk}">${bkLabel(m)}</button>`).join("")}</div>`:"")
    /* 1 · cả team */
-   +(()=>{const TT={};[...BK_TIERS,...BK_PRODS].forEach(k=>TT[k]=who.reduce((a,w)=>a+bkTargets(w,mk)[k],0));
-     const sBud=BK_PRODS.reduce((a,p)=>a+TT[p]*BK_SAMPLE[p],0);
-     const row=(lab,d,tg)=>`<div class="bkr"><span>${esc(lab)}</span>${pbar(d,tg)}<b>${d}/${tg}</b></div>`;
-     const mrow=(lab,d,tg)=>`<div class="bkm"><div><span>${esc(lab)}</span><b>${vnd(d)}</b><small>tối đa ${vnd(tg)}</small></div>${pbar(d,tg)}</div>`;
-     return `<div class="blockhead"><h2><span class="num">1</span>Chỉ tiêu cả team · ${esc(bkLabel(mk))}</h2><span class="wklab">${cur&&T<50?"Tháng không trọn: chỉ tiêu chia theo số ngày":"50 KOC/tháng"}</span></div>
+   +`<div class="blockhead"><h2><span class="num">1</span>Chỉ tiêu cả team · ${esc(bkLabel(mk))}</h2><span class="wklab">${cur&&T<50?"Tháng không trọn: chỉ tiêu chia theo số ngày":"50 KOC/tháng · 100% freecast"}</span></div>
      <div class="bkteam">
        <div class="bkt"><span class="cap">Tổng KOC đạt (từ Chốt - chờ gửi mẫu)</span><div class="bkbig${T&&done.length>=T?" ok":""}"><strong>${done.length}/${T}</strong><span>KOC</span></div>${pbar(done.length,T)}<small class="sub">GMV từ video trong tháng: <b>${vnd(gmv)}</b></small></div>
-       <div class="bkt"><span class="cap">Theo hạng</span><div class="bkrows">${BK_TIERS.map(h=>row(h,done.filter(x=>x.tier===h).length,TT[h])).join("")}</div></div>
-       <div class="bkt"><span class="cap">Theo sản phẩm</span><div class="bkrows">${BK_PRODS.map(p=>row(p,done.filter(x=>x.prod===p).length,TT[p])).join("")}</div><small class="sub">Tỉ lệ 40% gội nâu · 30% serum · 30% tẩy TBC</small></div>
-       <div class="bkt"><span class="cap">Ngân sách tối đa</span>${mrow("Cát-xê",cast,BK_BUDGET)}${mrow(`Mẫu (${samples.length} mẫu đã gửi)`,sampleCost,sBud)}<small class="sub">Tổng tối đa <b>${vnd(BK_BUDGET+sBud)}</b></small></div>
-     </div>`})()
+       <div class="bkt"><span class="cap">Chi phí mẫu đã gửi</span><div class="bkbig"><strong>${samples.length}</strong><span>mẫu</span></div><small class="sub">Tính 50% giá ra mắt: <b>${vnd(sampleCost)}</b></small></div>
+     </div>`
    /* 2 · từng người */
    +`<div class="blockhead"><h2><span class="num">2</span>Chỉ tiêu từng nhân sự</h2><span class="wklab">Trang = Linh · Phương bằng một nửa</span></div>
      ${who.length?`<div class="bkpeople">${who.map(person).join("")}</div>`:`<p class="empty">Chưa có chỉ tiêu booking.</p>`}
@@ -938,8 +931,8 @@ function vBooking(){
    +`<div class="blockhead"><h2><span class="num">3</span>Lưu ý</h2></div>
      <div class="tcommon"><span class="kicker">Quy tắc tính & cách làm</span><ul>${BK_RULES.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
      <div class="tcommon"><span class="kicker">Chuẩn chung cho mọi video</span><ul>${BK_COMMON.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
-     <h3 class="rh">Yêu cầu theo hạng KOC</h3>
-     <div class="tiers">${BK_TIERS.map(h=>{const i=BK_TIER_INFO[h];return `<div class="tier${h==="Mid cast"?" mid":""}"><span class="kicker">${h==="Freecast"?"30 KOC/tháng":h==="Mini cast"?"15 KOC/tháng":"5 KOC/tháng"}</span><h3>${esc(h)}</h3><span class="cost">${esc(i.cost)}</span><span class="lab">Yêu cầu kênh</span><ul>${i.kenh.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><span class="lab">Cam kết</span><ul>${i.cam.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`}).join("")}</div>`;
+     <h3 class="rh">Chuẩn KOC freecast</h3>
+     <div class="tiers" style="grid-template-columns:1fr"><div class="tier mid"><span class="kicker">50 KOC/tháng · từ 01/2027</span><h3>Freecast</h3><span class="cost">0 ₫ cát-xê · gửi mẫu full size + hoa hồng 8%</span><span class="lab">Yêu cầu kênh</span><ul>${BK_FREE.kenh.map(t=>`<li>${esc(t)}</li>`).join("")}</ul><span class="lab">Cam kết</span><ul>${BK_FREE.cam.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div></div>`;
 }
 
 /* ===== ROUTER ===== */
