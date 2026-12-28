@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản 1 · Dải màu chuyển động</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Mona+Sans:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:"SVN Gilroy";src:url("../../fonts/gilroy-bold.otf") format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"SVN Gilroy";src:url("../../fonts/gilroy-black.otf") format("opentype");font-weight:900;font-display:swap}
+:root{--crimson:#AC2436;--velvet:#8E0F0B;--misty:#FDE3DD;--flamingo:#F9BAB7;--text:#353535;--muted:#76696B;--rule:#EFE2DE;--paper:#FBF7F6;
+--f-title:"Philosopher",Georgia,serif;--f-head:"SVN Gilroy","Mona Sans",system-ui,sans-serif;--f-body:"Mona Sans",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--text);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}@media(min-width:900px){.wrap{padding:0 40px}}
+/* thanh trên: kính mờ, chữ trắng khi ở trên dải màu, chữ tối khi cuộn xuống */
+.top{position:fixed;inset:0 0 auto;z-index:20;transition:background .35s,box-shadow .35s,color .35s;color:#fff}
+.top.solid{background:rgba(255,255,255,.78);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 1px 0 var(--rule);color:var(--text)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{font-family:var(--f-head);font-weight:900;letter-spacing:.22em;font-size:14px;text-decoration:none;color:inherit;white-space:nowrap}
+.top nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.top nav a{text-decoration:none;color:inherit;opacity:.82;font-size:14px;font-weight:500;padding:7px 12px;border-radius:999px;white-space:nowrap;transition:background .2s,opacity .2s}
+.top nav a:hover{opacity:1;background:rgba(255,255,255,.16)}.top.solid nav a:hover{background:var(--paper)}
+.top nav a.on{opacity:1;background:rgba(255,255,255,.2);font-weight:600}.top.solid nav a.on{background:var(--misty);color:var(--velvet)}
+.top .q{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;border:1px solid currentColor;border-radius:999px;padding:6px 14px;opacity:.75;white-space:nowrap}
+@media(max-width:760px){.top nav{display:none}}
+/* hero: dải màu chuyển động kiểu Stripe, cạnh dưới xiên */
+.hero{position:relative;color:#fff;padding:150px 0 190px;clip-path:polygon(0 0,100% 0,100% 78%,0 100%);overflow:hidden;background:var(--velvet)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(90,8,6,.55),rgba(90,8,6,.1) 60%,transparent)}
+.hero .wrap{position:relative;z-index:1}
+.kick{font-family:var(--f-head);font-weight:700;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;opacity:.9}
+.hero h1{font-family:var(--f-title);font-weight:700;font-size:clamp(40px,6.4vw,84px);line-height:1.02;margin:18px 0 20px;max-width:13ch;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#fff,var(--flamingo));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:52ch;font-size:17px;opacity:.92;margin:0}
+/* thẻ chỉ số nổi đè lên dải màu */
+.kpis{position:relative;z-index:2;margin-top:-130px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:520px){.kpis{gap:10px}.kpi{padding:16px}.kpi .big{font-size:32px}.kpi.ring{grid-column:span 2}.kpi .lab{font-size:11px}}
+.kpi{background:#fff;border-radius:18px;padding:22px 22px 20px;box-shadow:0 30px 60px -30px rgba(142,15,11,.35),0 1px 0 var(--rule) inset,0 0 0 1px var(--rule);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.kpi:hover{transform:translateY(-4px);box-shadow:0 40px 70px -30px rgba(142,15,11,.45),0 0 0 1px var(--flamingo)}
+.kpi .lab{font-size:12.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.kpi .big{font-family:var(--f-head);font-weight:900;font-size:44px;line-height:1.1;color:var(--velvet);margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.kpi .big small{font-size:20px;color:var(--muted);font-weight:700}
+.kpi .sub{font-size:13px;color:var(--muted)}.kpi .sub b{color:var(--crimson)}
+.kpi.ring{display:flex;align-items:center;gap:16px}.kpi.ring .big{font-size:36px;margin:6px 0 2px}
+.bar{height:8px;border-radius:9px;background:var(--misty);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--crimson),#D4505F);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+svg.rg{width:84px;height:84px;flex:none;transform:rotate(-90deg)}
+svg.rg circle{fill:none;stroke-width:9}svg.rg .bg{stroke:var(--misty)}svg.rg .fg{stroke:url(#gr);stroke-linecap:round;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)}
+/* các khối */
+section.blk{padding:84px 0 0}
+.blk h2{font-family:var(--f-title);font-size:clamp(30px,3.6vw,44px);color:var(--velvet);margin:8px 0 6px;line-height:1.1}
+.blk .lead{color:var(--muted);margin:0 0 28px;max-width:60ch}
+.kick.r{color:var(--crimson);opacity:1}
+.people{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}@media(max-width:860px){.people{grid-template-columns:1fr}}
+.pc{border:1px solid var(--rule);border-radius:20px;padding:24px;background:linear-gradient(180deg,#fff,#FFFBFA);position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.pc:hover{border-color:var(--flamingo);transform:translateY(-3px)}
+.pc .hd{display:flex;align-items:center;gap:14px}
+.av{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:var(--f-head);font-weight:900;color:#fff;background:linear-gradient(135deg,var(--crimson),var(--velvet));flex:none}
+.pc h3{font-family:var(--f-title);font-size:26px;color:var(--velvet);margin:0;line-height:1}
+.pc .role{font-size:12.5px;color:var(--muted);margin-top:4px}
+.pc .pct{margin-left:auto;text-align:right;font-family:var(--f-head);font-weight:900;font-size:30px;color:var(--crimson);line-height:1}.pc .pct small{display:block;font-family:var(--f-body);font-weight:500;font-size:12px;color:var(--muted);margin-top:4px}
+.seg{display:flex;gap:3px;height:10px;margin:18px 0 14px}.seg span{flex:var(--w);border-radius:4px;background:var(--misty);position:relative;overflow:hidden}
+.seg span i{position:absolute;inset:0 auto 0 0;width:0;background:var(--crimson);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.tl li{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;font-size:13.5px}
+.tag{font-family:var(--f-head);font-weight:700;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.tag.d{background:var(--misty);color:var(--velvet)}.tag.ps{background:var(--crimson);color:#fff}
+.tl b{font-weight:600}.tl .n{font-family:var(--f-head);font-weight:700;color:var(--velvet);font-variant-numeric:tabular-nums}.tl .n.hot{color:var(--crimson)}
+/* dòng thời gian hạn */
+.time{position:relative;border:1px solid var(--rule);border-radius:22px;padding:34px 28px 28px;background:#fff;overflow-x:auto}
+.cols{display:flex;gap:16px;align-items:flex-end}
+.col{flex:1 1 0;min-width:190px;display:flex;flex-direction:column;gap:10px}
+.col .day{position:relative;margin-top:14px;padding-top:26px;border-top:2px solid var(--flamingo);font-family:var(--f-head);font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--velvet)}
+.col .day::before{content:"";position:absolute;left:0;top:-8px;width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--crimson)}
+.col.late .day{color:var(--crimson);border-color:var(--crimson)}.col.late .day::before{background:var(--crimson);box-shadow:0 0 0 6px rgba(172,36,54,.16);animation:pulse 2s infinite}
+.col .day small{display:block;font-family:var(--f-body);font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted);font-size:12px}
+@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(172,36,54,0)}}
+.ev{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.4;transition:transform .25s,border-color .25s}
+.ev:hover{transform:translateY(-3px);border-color:var(--flamingo)}
+.col.late .ev{background:#FFF1EF;border-color:var(--flamingo)}
+.ev b{display:block;color:var(--velvet);font-size:13.5px;margin-bottom:2px}.ev small{color:var(--muted)}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}@media(max-width:860px){.two{grid-template-columns:1fr}}
+.card{border:1px solid var(--rule);border-radius:20px;padding:24px;background:#fff}
+.feed{list-style:none;margin:0;padding:0}.feed li{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);font-size:14px}.feed li:last-child{border:0}
+.feed .dot{width:8px;height:8px;border-radius:50%;background:var(--crimson);flex:none}.feed time{margin-left:auto;color:var(--muted);font-size:12.5px;font-variant-numeric:tabular-nums}
+.tiers{display:grid;gap:14px;margin-top:6px}.tiers div{display:grid;grid-template-columns:90px 1fr 50px;gap:12px;align-items:center;font-size:13.5px}.tiers .bar{margin:0}.tiers b{text-align:right;font-family:var(--f-head);color:var(--velvet)}
+footer{margin-top:90px;padding:28px 0;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted)}
+.note{display:inline-block;margin-top:10px;font-size:12px;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px}
+/* hiện dần khi cuộn */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top" id="top"><div class="wrap">
+  <a class="brand" href="#">KIGO GROUP</a>
+  <nav><a class="on" href="#">Tổng quan</a><a href="#">Công việc</a><a href="#">Booking KOC</a><a href="#">Báo cáo tuần</a><a href="#">Kế hoạch</a><a href="#">Doanh số</a></nav>
+  <span class="q">⌕ Tìm task, kênh, người…</span>
+</div></header>
+
+<section class="hero"><canvas id="mesh"></canvas><div class="wrap">
+  <span class="kick" id="wk"></span>
+  <h1 id="h1"></h1>
+  <p>Vận hành công việc khối Marketing: việc daily, việc phát sinh và booking KOC của cả team, cập nhật trực tiếp từ file Sheets.</p>
+  <span class="note">Bản thử 1 · số bài đã đăng là số minh họa</span>
+</div></section>
+
+<div class="wrap">
+  <div class="kpis" id="kpis"></div>
+
+  <section class="blk rv"><span class="kick r">Từng người</span><h2>Ai đang làm gì tuần này</h2><p class="lead">Mỗi thanh nhỏ là một việc daily, độ dài theo chỉ tiêu. Việc phát sinh có hạn nằm ở cuối mỗi thẻ.</p>
+    <div class="people" id="people"></div></section>
+
+  <section class="blk rv"><span class="kick r">Sắp đến hạn</span><h2>Dòng thời gian việc phát sinh</h2><p class="lead">Từ hôm nay đến hết 09/01. Thẻ hồng đậm là việc đã trễ hạn.</p>
+    <div class="time"><div class="cols" id="cols"></div></div></section>
+
+  <section class="blk rv"><div class="two">
+    <div class="card"><span class="kick r">Booking KOC</span><h2 style="font-size:30px" id="bkh"></h2><p class="lead" style="margin-bottom:18px">Tạm tính đạt từ khi KOC chuyển sang Chốt - chờ gửi mẫu.</p><div class="tiers" id="tiers"></div></div>
+    <div class="card"><span class="kick r">Nhật ký hôm nay</span><h2 style="font-size:30px">Vừa đăng</h2><ul class="feed" id="feed"></ul></div>
+  </div></section>
+</div>
+<footer><div class="wrap">Vận hành công việc · Khối Marketing Kigo Group · Bản thử giao diện 1/3</div></footer>
+
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#AC2436"/><stop offset="1" stop-color="#E0707D"/></linearGradient></defs></svg>
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s), pc=(d,t)=>t?Math.round(d/t*100):0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("#wk").textContent="Tuần "+D.week+" · "+D.today;
+$("#h1").innerHTML=`Cả team đang ở <em>${pc(D.allDone,D.allT)}%</em> chỉ tiêu tuần`;
+const late=D.deadlines.filter(x=>x.n<0).length, soon=D.deadlines.filter(x=>x.n>=0&&x.n<=7).length;
+const C=2*Math.PI*36;
+$("#kpis").innerHTML=`
+ <div class="kpi"><div class="lab">Bài daily tuần</div><div class="big"><span data-c="${D.allDone}">0</span><small> / ${D.allT}</small></div><div class="bar"><i data-w="${pc(D.allDone,D.allT)}"></i></div></div>
+ <div class="kpi ring"><svg class="rg" viewBox="0 0 84 84"><circle class="bg" cx="42" cy="42" r="36"/><circle class="fg" cx="42" cy="42" r="36" stroke-dasharray="${C}" stroke-dashoffset="${C}" data-r="${D.booking.done/D.booking.target}"/></svg><div><div class="lab">Booking tháng 12</div><div class="big"><span data-c="${D.booking.done}">0</span><small>/${D.booking.target}</small></div><div class="sub">KOC đạt</div></div></div>
+ <div class="kpi"><div class="lab">Phát sinh đang làm</div><div class="big"><span data-c="${D.deadlines.length}">0</span></div><div class="sub"><b>${late} trễ hạn</b> · ${soon} đến hạn trong 7 ngày</div></div>
+ <div class="kpi"><div class="lab">Gần nhất</div><div class="big" style="font-size:26px;line-height:1.2">${esc(D.deadlines.find(x=>x.n>=0).due)}</div><div class="sub">${esc(D.deadlines.find(x=>x.n>=0).t)}</div></div>`;
+$("#people").innerHTML=D.people.map(p=>`<article class="pc"><div class="hd"><span class="av">${p.n.slice(0,1)}</span><div><h3>${p.n}</h3><div class="role">${esc(p.role)}</div></div>
+  <div class="pct">${p.t?pc(p.d,p.t)+"%":p.bk?p.bk[0]+"/"+p.bk[1]:"–"}<small>${p.t?p.d+"/"+p.t+" bài":"KOC đạt"}</small></div></div>
+  ${p.daily.length?`<div class="seg">${p.daily.map(x=>`<span style="--w:${x[2]}" title="${esc(x[0])}"><i data-w="${pc(x[1],x[2])}"></i></span>`).join("")}</div>`:`<div style="height:18px"></div>`}
+  <ul class="tl">${p.ps.map(x=>`<li><span class="tag ps">Phát sinh</span><b>${esc(x[0])}</b><span class="n${x[2]<=3?" hot":""}">${x[2]<0?"Trễ "+(-x[2])+"n":"Còn "+x[2]+"n"}</span></li>`).join("")}
+  ${p.daily.map(x=>`<li><span class="tag d">Daily</span><span>${esc(x[0])}</span><span class="n">${x[1]}/${x[2]}</span></li>`).join("")}
+  ${p.bk?`<li><span class="tag d">Booking</span><span>KOC đạt tháng này</span><span class="n">${p.bk[0]}/${p.bk[1]}</span></li>`:""}</ul></article>`).join("");
+/* dòng thời gian: mỗi cột là 1 ngày hạn, việc trễ gộp vào cột đầu */
+const groups=[];D.deadlines.forEach(x=>{const key=x.n<0?"late":x.due;let g=groups.find(g=>g.key===key);if(!g)groups.push(g={key,n:x.n,items:[]});g.items.push(x)});
+$("#cols").innerHTML=groups.map(g=>`<div class="col${g.key==="late"?" late":""}">${g.items.map(x=>`<div class="ev"><b>${esc(x.t)}</b><small>${esc(x.who)}${x.n<0?" · trễ "+(-x.n)+" ngày, hạn "+x.due:""}</small></div>`).join("")}
+  <div class="day">${g.key==="late"?"Đã trễ hạn":g.key}<small>${g.key==="late"?g.items.length+" việc":g.n===0?"Hôm nay":"Còn "+g.n+" ngày"}</small></div></div>`).join("");
+$("#bkh").textContent=`${D.booking.done}/${D.booking.target} KOC · ${D.booking.month}`;
+$("#tiers").innerHTML=D.booking.tiers.map(t=>`<div><span>${t[0]}</span><div class="bar"><i data-w="${pc(t[1],t[2])}"></i></div><b>${t[1]}/${t[2]}</b></div>`).join("");
+$("#feed").innerHTML=D.log.map(l=>`<li><span class="dot"></span><span><b>${l[0]}</b> · ${esc(l[1])}</span><time>${l[2]}</time></li>`).join("");
+
+/* chạy số, thanh, vòng khi hiện ra */
+const run=root=>{root.querySelectorAll("[data-c]").forEach(el=>{const to=+el.dataset.c,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)});
+  root.querySelectorAll("[data-w]").forEach(el=>el.style.width=el.dataset.w+"%");root.querySelectorAll("[data-r]").forEach(el=>el.style.strokeDashoffset=C*(1-el.dataset.r))};
+setTimeout(()=>run($("#kpis")),300);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");run(e.target);io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+addEventListener("scroll",()=>$("#top").classList.toggle("solid",scrollY>380),{passive:true});
+
+/* dải màu chuyển động (vẽ các đốm màu mờ trôi chậm) */
+const cv=$("#mesh"),cx=cv.getContext("2d");let W,H;
+const blobs=[["#AC2436",.15,.3,.55],["#8E0F0B",.35,.75,.6],["#F9BAB7",.85,.2,.5],["#E0707D",.65,.65,.55],["#FDE3DD",1,.9,.4]];
+const fit=()=>{W=cv.width=cv.offsetWidth/2;H=cv.height=cv.offsetHeight/2};fit();addEventListener("resize",fit);
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+(function draw(t){cx.fillStyle="#8E0F0B";cx.fillRect(0,0,W,H);
+  blobs.forEach(([c,x,y,r],i)=>{const px=(x+.08*Math.sin(t/4200+i*1.7))*W,py=(y+.1*Math.cos(t/5100+i))*H,R=r*Math.max(W,H);
+    const g=cx.createRadialGradient(px,py,0,px,py,R);g.addColorStop(0,c);g.addColorStop(1,c+"00");cx.fillStyle=g;cx.fillRect(0,0,W,H)});
+  if(!still)requestAnimationFrame(draw)})(0);
+</script>
+</body>
+</html>

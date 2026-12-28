@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3 bản thử giao diện</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:wght@700&family=Mona+Sans:wght@400;600&display=swap">
+<style>
+:root{--crimson:#AC2436;--velvet:#8E0F0B;--misty:#FDE3DD;--rule:#EFE2DE;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:#FBF7F6;color:#353535;font-family:"Mona Sans",system-ui,sans-serif;line-height:1.55}
+.w{max-width:1000px;margin:0 auto;padding:56px 20px}
+h1{font-family:Philosopher,serif;color:var(--velvet);font-size:clamp(34px,5vw,52px);margin:0 0 8px}
+p.l{color:#76696B;margin:0 0 32px}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}@media(max-width:760px){.g{grid-template-columns:1fr}}
+a.c{display:block;text-decoration:none;color:inherit;background:#fff;border:1px solid var(--rule);border-radius:22px;padding:24px;transition:transform .3s,border-color .3s,box-shadow .3s}
+a.c:hover{transform:translateY(-4px);border-color:#F9BAB7;box-shadow:0 24px 50px -30px rgba(142,15,11,.4)}
+a.c b{display:block;font-family:Philosopher,serif;font-size:26px;color:var(--velvet);margin:6px 0 8px}
+a.c span{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--crimson)}
+a.c p{margin:0;font-size:14px;color:#5c5052}a.c em{display:block;margin-top:14px;font-style:normal;font-weight:600;color:var(--crimson);font-size:14px}
+</style>
+</head>
+<body><div class="w">
+<h1>3 bản thử giao diện trang đầu</h1>
+<p class="l">Cùng dữ liệu, cùng màu Kigo, nền sáng. Số bài đã đăng trong tuần là số minh họa. Mở trên máy tính để thấy hiệu ứng; trên điện thoại cũng xem được.</p>
+<div class="g">
+<a class="c" href="v1.html"><span>Bản 1</span><b>Dải màu chuyển động</b><p>Kiểu Stripe: đầu trang dải màu đỏ – hồng trôi chậm, cạnh dưới xiên, thẻ số nổi đè lên. Bên dưới là thẻ từng người và dòng thời gian việc phát sinh theo ngày.</p><em>Xem bản 1 →</em></a>
+<a class="c" href="v2.html"><span>Bản 2</span><b>Ô ghép bento</b><p>Kiểu Framer: chữ "Tuần này." cỡ rất lớn, các ô to nhỏ ghép lưới, đèn soi theo con trỏ, menu viên thuốc trượt. Vòng booking lớn, mỗi người một ô có vòng tiến độ.</p><em>Xem bản 2 →</em></a>
+<a class="c" href="v3.html"><span>Bản 3</span><b>Làn công việc</b><p>Kiểu ứng dụng quản lý: thanh bên trái, dải 7 ngày có số việc đến hạn, mỗi người một làn, mỗi việc một viên tô màu theo tiến độ. Bấm Ctrl K để tìm nhanh.</p><em>Xem bản 3 →</em></a>
+</div></div></body></html>

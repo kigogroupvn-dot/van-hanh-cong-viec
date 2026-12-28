@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản 3 · Làn công việc</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Mona+Sans:wght@400;500;600;700&display=swap">
+<style>
+@font-face{font-family:"SVN Gilroy";src:url("../../fonts/gilroy-bold.otf") format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"SVN Gilroy";src:url("../../fonts/gilroy-black.otf") format("opentype");font-weight:900;font-display:swap}
+:root{--crimson:#AC2436;--velvet:#8E0F0B;--misty:#FDE3DD;--flamingo:#F9BAB7;--text:#353535;--muted:#7A6D6F;--rule:#EFE3E0;--paper:#FBF8F7;
+--f-title:"Philosopher",Georgia,serif;--f-head:"SVN Gilroy","Mona Sans",system-ui,sans-serif;--f-body:"Mona Sans",system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--f-body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+/* thanh bên */
+aside{position:sticky;top:0;height:100vh;padding:26px 18px;border-right:1px solid var(--rule);background:linear-gradient(180deg,#fff,#FFF7F5);display:flex;flex-direction:column;gap:6px}
+.logo{font-family:var(--f-head);font-weight:900;letter-spacing:.24em;font-size:13px;color:var(--crimson);padding:4px 10px 22px}
+aside a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:500;padding:9px 12px;border-radius:12px;transition:background .2s,color .2s}
+aside a:hover{background:#fff;color:var(--text)}
+aside a.on{background:var(--velvet);color:#fff;box-shadow:0 10px 24px -12px rgba(142,15,11,.6)}
+aside a svg{width:18px;height:18px;flex:none}
+aside .grp{font-family:var(--f-head);font-weight:700;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding:22px 12px 6px}
+aside .who{justify-content:space-between}aside .who em{font-style:normal;font-family:var(--f-head);font-size:12px;color:var(--crimson)}
+aside .foot{margin-top:auto;font-size:12px;color:var(--muted);padding:0 12px}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;padding:12px;gap:4px;border-right:0;border-bottom:1px solid var(--rule)}aside .grp,aside .foot,aside .who{display:none}.logo{padding:9px 10px}aside a{white-space:nowrap}.logo{white-space:nowrap}.date{display:none}kbd{display:none}}
+main{padding:28px clamp(18px,3.2vw,48px) 60px;min-width:0}
+/* thanh trên: ô tìm nhanh */
+.bar{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+.cmd{display:flex;align-items:center;gap:10px;flex:1;max-width:520px;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:11px 14px;color:var(--muted);font-size:14px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.cmd:hover{border-color:var(--flamingo);box-shadow:0 0 0 4px rgba(249,186,183,.25)}
+kbd{margin-left:auto;font-family:var(--f-body);font-size:11.5px;border:1px solid var(--rule);border-radius:6px;padding:2px 7px;background:var(--paper)}
+.date{margin-left:auto;font-size:13.5px;color:var(--muted);white-space:nowrap}
+/* tiêu đề */
+.hello{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:26px}
+.hello h1{font-family:var(--f-title);font-size:clamp(34px,4.4vw,56px);color:var(--velvet);margin:0;line-height:1.05}
+.hello p{margin:6px 0 0;color:var(--muted)}
+.note{display:inline-block;font-size:12px;background:var(--misty);color:var(--velvet);border-radius:999px;padding:3px 10px;margin-top:8px}
+/* công tắc trượt Daily / Phát sinh / Booking */
+.seg{position:relative;display:inline-flex;background:#fff;border:1px solid var(--rule);border-radius:999px;padding:4px}
+.seg button{position:relative;z-index:1;font:inherit;font-size:13.5px;font-weight:600;border:0;background:none;color:var(--muted);padding:8px 16px;border-radius:999px;cursor:pointer;transition:color .3s}
+.seg button[aria-pressed="true"]{color:#fff}
+.seg .knob{position:absolute;top:4px;bottom:4px;border-radius:999px;background:var(--crimson);transition:left .45s cubic-bezier(.3,1.25,.5,1),width .45s cubic-bezier(.3,1.25,.5,1)}
+/* dải tuần */
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:22px}
+.strip div{background:#fff;border:1px solid var(--rule);border-radius:16px;padding:12px 14px;font-size:12px;color:var(--muted)}
+.strip b{display:block;font-family:var(--f-head);font-size:22px;color:var(--text);line-height:1.1}
+.strip div.on{background:var(--velvet);border-color:var(--velvet);color:var(--flamingo)}.strip div.on b{color:#fff}
+.strip div.dl{position:relative}.strip div.dl::after{content:attr(data-n);position:absolute;top:10px;right:10px;min-width:20px;height:20px;border-radius:10px;background:var(--crimson);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.strip div.on.dl::after{background:#fff;color:var(--crimson)}
+@media(max-width:620px){.strip{grid-template-columns:repeat(7,minmax(54px,1fr));overflow-x:auto}.strip div{padding:10px}.strip b{font-size:18px}}
+/* làn theo người */
+.lanes{display:grid;gap:12px}
+.lane{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;background:#fff;border:1px solid var(--rule);border-radius:22px;padding:18px 20px;transition:border-color .3s,box-shadow .3s;opacity:0;transform:translateX(-14px)}
+.lane.in{opacity:1;transform:none;transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.lane:hover{border-color:var(--flamingo);box-shadow:0 20px 40px -30px rgba(142,15,11,.45)}
+@media(max-width:760px){.lane{grid-template-columns:1fr}}
+.who3{display:flex;align-items:center;gap:12px}
+.av{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#fff;font-family:var(--f-head);font-weight:900;background:linear-gradient(140deg,#D4505F,var(--velvet));flex:none}
+.who3 b{display:block;font-family:var(--f-title);font-size:23px;color:var(--velvet);line-height:1}
+.who3 small{font-family:var(--f-head);font-weight:700;color:var(--crimson);font-size:13px}
+.pills{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+/* viên tiến độ: phần màu dâng lên như chất lỏng */
+.pl{position:relative;overflow:hidden;min-width:0;border-radius:14px;background:var(--misty);padding:10px 12px;font-size:12.5px;color:var(--velvet);isolation:isolate}
+.pl::before{content:"";position:absolute;inset:0;z-index:-1;width:var(--p,0%);background:linear-gradient(90deg,#FBC9C6,#F39AA2);transition:width 1.4s cubic-bezier(.2,.8,.2,1);border-radius:14px}
+.pl.full::before{background:linear-gradient(90deg,var(--crimson),var(--velvet))}.pl.full b,.pl.full span{color:#fff}
+.pl b{display:block;font-family:var(--f-head);font-size:16px;font-variant-numeric:tabular-nums}
+.pl span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.pl.ps{background:#fff;border:1.5px dashed var(--flamingo);color:var(--text)}.pl.ps::before{display:none}
+.pl.ps b{color:var(--crimson);font-size:13px}.pl.ps.hot{border-style:solid;border-color:var(--crimson)}
+.pl.ps.late{background:var(--crimson);border-color:var(--crimson);color:#fff}.pl.ps.late b{color:#fff}
+/* booking: mỗi chấm là 1 KOC */
+.dots{display:flex;flex-wrap:wrap;gap:6px;max-width:440px}
+.dots i{width:16px;height:16px;border-radius:5px;background:var(--misty);transform:scale(.3);opacity:0;transition:transform .4s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+.dots i.ok{background:var(--crimson)}.dots.in i{transform:none;opacity:1}
+.panel{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:22px}@media(max-width:1000px){.panel{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid var(--rule);border-radius:22px;padding:22px}
+.box h2{font-family:var(--f-title);font-size:26px;color:var(--velvet);margin:2px 0 14px}
+.lab{font-family:var(--f-head);font-weight:700;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--crimson)}
+.bkrow{display:grid;grid-template-columns:70px 1fr auto;gap:14px;align-items:center;padding:10px 0;border-top:1px solid var(--rule);font-size:13.5px}.bkrow em{font-style:normal;font-family:var(--f-head);color:var(--velvet)}
+.feed{list-style:none;margin:0;padding:0}.feed li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--rule);font-size:13.5px}.feed time{margin-left:auto;color:var(--muted);font-size:12px}
+.feed .d{width:8px;height:8px;border-radius:50%;background:var(--crimson);box-shadow:0 0 0 4px var(--misty)}
+/* hộp tìm nhanh */
+.pal{position:fixed;inset:0;z-index:50;display:none;place-items:start center;padding-top:12vh;background:rgba(53,20,20,.28);backdrop-filter:blur(6px)}
+.pal.open{display:grid;animation:fade .2s}
+.pal .w{width:min(620px,92vw);background:#fff;border-radius:20px;box-shadow:0 40px 80px -30px rgba(80,10,10,.5);overflow:hidden;animation:pop .28s cubic-bezier(.3,1.3,.5,1)}
+.pal input{width:100%;border:0;border-bottom:1px solid var(--rule);font:inherit;font-size:17px;padding:18px 20px;outline:none}
+.pal ul{list-style:none;margin:0;padding:8px;max-height:52vh;overflow:auto}
+.pal li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:12px;font-size:14px;cursor:pointer}.pal li:hover,.pal li.sel{background:var(--misty)}
+.pal li small{margin-left:auto;color:var(--muted);font-size:12px;white-space:nowrap}
+.pal .tag{font-family:var(--f-head);font-weight:700;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 8px;background:var(--misty);color:var(--velvet);flex:none}.pal .tag.ps{background:var(--crimson);color:#fff}
+@keyframes fade{from{opacity:0}}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.lane{opacity:1;transform:none}.dots i{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside>
+  <div class="logo">KIGO GROUP</div>
+  <a class="on" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Tổng quan</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Công việc</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Booking KOC</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Báo cáo tuần</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Kế hoạch</a>
+  <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Doanh số</a>
+  <div class="grp">Nhân sự</div><div id="side"></div>
+  <div class="foot">Bản thử giao diện 3/3</div>
+</aside>
+<main>
+  <div class="bar"><div class="cmd" id="open"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Tìm việc, kênh, người…<kbd>Ctrl K</kbd></div><span class="date" id="date"></span></div>
+  <div class="hello"><div><h1 id="h1"></h1><p id="sub"></p><span class="note">Bản thử 3 · số bài đã đăng là số minh họa</span></div>
+    <div class="seg" id="seg"><span class="knob" id="knob"></span><button aria-pressed="true" data-v="all">Tất cả</button><button aria-pressed="false" data-v="d">Daily</button><button aria-pressed="false" data-v="ps">Phát sinh</button></div></div>
+  <div class="strip" id="strip"></div>
+  <div class="lanes" id="lanes"></div>
+  <div class="panel">
+    <div class="box"><span class="lab">Booking KOC · tháng 12</span><h2 id="bkh"></h2><div class="dots" id="dots"></div><div id="bkp" style="margin-top:16px"></div></div>
+    <div class="box"><span class="lab">Nhật ký hôm nay</span><h2>Vừa đăng</h2><ul class="feed" id="feed"></ul></div>
+  </div>
+</main>
+</div>
+<div class="pal" id="pal"><div class="w"><input id="pq" placeholder="Gõ tên việc, kênh hoặc người…" autocomplete="off"><ul id="pr"></ul></div></div>
+
+<script src="data.js"></script>
+<script>
+const $=s=>document.querySelector(s), pc=(d,t)=>t?Math.round(d/t*100):0;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+$("#date").textContent=D.today;
+$("#h1").textContent="Tuần "+D.week;
+$("#sub").textContent=`${D.allDone}/${D.allT} bài daily · ${D.deadlines.length} việc phát sinh · booking ${D.booking.done}/${D.booking.target} KOC`;
+$("#side").innerHTML=D.people.map(p=>`<a class="who" href="#"><span>${p.n}</span><em>${p.t?pc(p.d,p.t)+"%":p.bk?p.bk[0]+"/"+p.bk[1]:""}</em></a>`).join("");
+/* dải 7 ngày, đánh dấu số việc đến hạn */
+const dueOn={};D.deadlines.forEach(x=>{if(x.n>=0&&x.n<7)dueOn[x.n]=(dueOn[x.n]||0)+1});
+$("#strip").innerHTML=["T2","T3","T4","T5","T6","T7","CN"].map((d,i)=>{const dt=new Date(2026,11,28+i);return `<div class="${i===D.dayIdx?"on":""}${dueOn[i]?" dl":""}" data-n="${dueOn[i]||""}">${d}<b>${String(dt.getDate()).padStart(2,"0")}/${String(dt.getMonth()+1).padStart(2,"0")}</b></div>`}).join("");
+let mode="all";
+function lanes(){
+  $("#lanes").innerHTML=D.people.map(p=>{
+    const ps=mode==="d"?[]:p.ps.map(x=>`<div class="pl ps${x[2]<0?" late":x[2]<=3?" hot":""}" title="${esc(x[0])}"><b>${x[2]<0?"Trễ "+(-x[2])+" ngày":x[2]===0?"Hạn hôm nay":"Còn "+x[2]+" ngày · "+x[1]}</b><span>${esc(x[0])}</span></div>`);
+    const dl=mode==="ps"?[]:p.daily.map(x=>{const v=pc(x[1],x[2]);return `<div class="pl${v>=100?" full":""}" data-p="${v}" title="${esc(x[0])}"><b>${x[1]}/${x[2]}</b><span>${esc(x[0])}</span></div>`});
+    const bk=mode!=="ps"&&p.bk&&!p.t?[`<div class="pl${p.bk[0]>=p.bk[1]?" full":""}" data-p="${pc(p.bk[0],p.bk[1])}"><b>${p.bk[0]}/${p.bk[1]}</b><span>KOC đạt tháng này</span></div>`]:[];
+    const all=[...ps,...dl,...bk];
+    return all.length?`<section class="lane"><div class="who3"><span class="av">${p.n[0]}</span><div><b>${p.n}</b><small>${p.t?pc(p.d,p.t)+"% · "+p.d+"/"+p.t+" bài":p.bk?"Booking "+p.bk[0]+"/"+p.bk[1]:""}</small></div></div><div class="pills">${all.join("")}</div></section>`:""}).join("");
+  requestAnimationFrame(()=>document.querySelectorAll(".lane").forEach((l,i)=>setTimeout(()=>{l.classList.add("in");l.querySelectorAll("[data-p]").forEach(x=>x.style.setProperty("--p",x.dataset.p+"%"))},80*i)));
+}
+lanes();
+/* công tắc trượt */
+const seg=$("#seg"),knob=$("#knob"),place=b=>{knob.style.left=b.offsetLeft+"px";knob.style.width=b.offsetWidth+"px"};
+document.fonts.ready.then(()=>place(seg.querySelector('[aria-pressed="true"]')));
+seg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;seg.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));place(b);mode=b.dataset.v;lanes()});
+/* booking: 25 chấm */
+$("#bkh").textContent=`${D.booking.done}/${D.booking.target} KOC đạt`;
+$("#dots").innerHTML=Array.from({length:D.booking.target},(_,i)=>`<i class="${i<D.booking.done?"ok":""}" style="transition-delay:${i*30}ms"></i>`).join("");
+$("#bkp").innerHTML=D.people.filter(p=>p.bk).map(p=>`<div class="bkrow"><span>${p.n}</span><div class="dots in" style="gap:4px">${Array.from({length:p.bk[1]},(_,i)=>`<i class="${i<p.bk[0]?"ok":""}" style="width:12px;height:12px;border-radius:4px"></i>`).join("")}</div><em>${p.bk[0]}/${p.bk[1]}</em></div>`).join("");
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");o.disconnect()}}),{threshold:.3}).observe($("#dots"));
+$("#feed").innerHTML=D.log.map(l=>`<li><span class="d"></span><span><b>${l[0]}</b> · ${esc(l[1])}</span><time>${l[2]}</time></li>`).join("");
+/* hộp tìm nhanh (Ctrl K) */
+const items=[...D.people.flatMap(p=>[...p.ps.map(x=>({k:"ps",t:x[0],s:p.n+" · hạn "+x[1]})),...p.daily.map(x=>({k:"d",t:x[0],s:p.n+" · "+x[1]+"/"+x[2]}))]),...D.hao.map(x=>({k:"ps",t:x[0],s:"Hào · hạn "+x[1]}))];
+const pal=$("#pal"),pq=$("#pq"),pr=$("#pr");
+const show=()=>{const q=pq.value.trim().toLowerCase();const r=items.filter(x=>(x.t+" "+x.s).toLowerCase().includes(q)).slice(0,9);
+  pr.innerHTML=r.map((x,i)=>`<li class="${i?"":"sel"}"><span class="tag ${x.k}">${x.k==="ps"?"Phát sinh":"Daily"}</span>${esc(x.t)}<small>${esc(x.s)}</small></li>`).join("")||`<li>Không tìm thấy</li>`};
+const openP=()=>{pal.classList.add("open");pq.value="";show();setTimeout(()=>pq.focus(),30)};
+$("#open").onclick=openP;pq.oninput=show;
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openP()}if(e.key==="Escape")pal.classList.remove("open")});
+pal.addEventListener("click",e=>{if(e.target===pal)pal.classList.remove("open")});
+</script>
+</body>
+</html>
