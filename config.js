@@ -6,5 +6,5 @@ window.CONFIG = {
   salesUrl: 'https://script.google.com/macros/s/AKfycbyASaRIcduRskgckh8aKxiC6NIiiW5YSSXFXSYX10Cm5LYujgRdjSFCPJn6yG1_5rjV/exec',
   // Link cầu nối ghi link kết quả task phát sinh (Apps Script trong tools/cau-noi-ghi-link.gs, kết thúc bằng /exec).
   // Để trống thì nút "Lưu link" báo chưa bật, nhân viên bấm "Mở sheet" để dán tay.
-  writeUrl: ''
+  writeUrl: 'https://script.google.com/macros/s/AKfycbyngBliqRl96frgv7oaMuR6fX5DRwT2wHqlcBWOzEO3UIdJzdif9wWaMcrDzrxViVI/exec'
 };
